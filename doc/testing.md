@@ -30,31 +30,31 @@ Six fuzz targets cover the lzop decoder and its round trip, `chmod` modes, `cut`
 
 ## Mutation testing
 
-[gremlins](https://github.com/go-gremlins/gremlins) v0.6.0 changes one expression at a time and checks that a test fails. A pull request mutates the lines it changes; every Sunday the packages below are mutated whole, one job each (`mutation.yml`). Run one package with `make pre_ut` and then `gremlins unleash --workers 2 ./internal/applets/textutils/tr`.
+[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time and checks that a test fails. Every pull request that changes Go code mutates the packages below whole and the lines it changes elsewhere; every Sunday the packages below are mutated again (`mutation.yml`). Run them with `make pre_ut` and then `gomagi run --workers 4 ./internal/applets/textutils/tr` (`go install github.com/nao1215/gomagi/cmd/gomagi@latest`).
 
-The score is killed / (killed + lived); mutants no test reaches are counted apart as not covered. The values below are the first run, on 2026-11-19 (main 5320885), and a later run is compared with them rather than with a fixed threshold, since some surviving mutants change nothing observable. A high score does not mean an applet agrees with GNU: `sort` scored 100% on the day the differential test found two of its bugs.
+The score is killed / (killed + lived); mutants no test reaches are counted apart as not covered. The values below are the first gomagi run, on 2026-12-01, and a later run is compared with them rather than with a fixed threshold, since some surviving mutants change nothing observable. gomagi applies eleven kinds of mutant where gremlins v0.6.0, used before, applied five, so packages that gremlins scored at 100% now show survivors. A high score does not mean an applet agrees with GNU: `sort` scored 100% with gremlins on the day the differential test found two of its bugs.
 
 <!-- mutation-scores:start -->
-| Package | Killed | Lived | Not covered | Score |
-|---|---|---|---|---|
-| `internal/hashsum` | 23 | 0 | 0 | 100.00% |
-| `internal/lib` | 124 | 0 | 6 | 100.00% |
-| `internal/textproc` | 71 | 11 | 0 | 86.59% |
-| `internal/applets/archival/lzopcomp` | 57 | 3 | 5 | 95.00% |
-| `internal/applets/shellutils/base64` | 18 | 3 | 15 | 85.71% |
-| `internal/applets/shellutils/chmod` | 42 | 1 | 0 | 97.67% |
-| `internal/applets/shellutils/cut` | 57 | 13 | 3 | 81.43% |
-| `internal/applets/shellutils/echo` | 47 | 7 | 0 | 87.04% |
-| `internal/applets/shellutils/printf` | 73 | 15 | 0 | 82.95% |
-| `internal/applets/shellutils/sort` | 132 | 0 | 32 | 100.00% |
-| `internal/applets/shellutils/uniq` | 25 | 1 | 0 | 96.15% |
-| `internal/applets/textutils/cat` | 20 | 0 | 10 | 100.00% |
-| `internal/applets/textutils/fold` | 15 | 2 | 0 | 88.24% |
-| `internal/applets/textutils/nl` | 9 | 1 | 0 | 90.00% |
-| `internal/applets/textutils/tr` | 99 | 28 | 4 | 77.95% |
-| `internal/applets/textutils/unexpand` | 36 | 9 | 0 | 80.00% |
-| `internal/applets/textutils/wc` | 25 | 3 | 0 | 89.29% |
-| all | 873 | 97 | 75 | 90.00% |
+| Package | Killed | Lived | Not covered | Timed out | Score |
+|---|---|---|---|---|---|
+| `internal/hashsum` | 20 | 4 | 3 | 0 | 83.33% |
+| `internal/lib` | 118 | 16 | 3 | 6 | 88.06% |
+| `internal/textproc` | 78 | 13 | 0 | 3 | 85.71% |
+| `internal/applets/archival/lzopcomp` | 68 | 6 | 1 | 2 | 91.89% |
+| `internal/applets/shellutils/base64` | 31 | 14 | 0 | 4 | 68.89% |
+| `internal/applets/shellutils/chmod` | 108 | 8 | 0 | 0 | 93.10% |
+| `internal/applets/shellutils/cut` | 62 | 20 | 0 | 2 | 75.61% |
+| `internal/applets/shellutils/echo` | 60 | 8 | 0 | 7 | 88.24% |
+| `internal/applets/shellutils/printf` | 77 | 16 | 0 | 17 | 82.80% |
+| `internal/applets/shellutils/sort` | 142 | 35 | 28 | 0 | 80.23% |
+| `internal/applets/shellutils/uniq` | 30 | 2 | 0 | 0 | 93.75% |
+| `internal/applets/textutils/cat` | 38 | 3 | 0 | 0 | 92.68% |
+| `internal/applets/textutils/fold` | 25 | 7 | 0 | 6 | 78.12% |
+| `internal/applets/textutils/nl` | 9 | 4 | 0 | 0 | 69.23% |
+| `internal/applets/textutils/tr` | 105 | 41 | 1 | 9 | 71.92% |
+| `internal/applets/textutils/unexpand` | 44 | 4 | 0 | 4 | 91.67% |
+| `internal/applets/textutils/wc` | 30 | 4 | 0 | 0 | 88.24% |
+| all | 1045 | 205 | 36 | 60 | 83.60% |
 <!-- mutation-scores:end -->
 
 The applets not listed are wiring around a library call or need root, a terminal or the network; their changed lines are mutated on every pull request.
