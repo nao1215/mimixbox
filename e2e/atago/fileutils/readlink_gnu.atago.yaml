@@ -11,10 +11,10 @@ scenarios:
   - name: fails when -e is given a missing path
     steps:
       - fixture:
-          file: target
+          path: target
           content: ""
       - fixture:
-          file: link
+          path: link
           symlink: "${workdir}/target"
       - run:
           command: readlink -e ${workdir}/does-not-exist
@@ -27,10 +27,10 @@ scenarios:
   - name: succeeds when -e is given an existing symlink
     steps:
       - fixture:
-          file: target
+          path: target
           content: ""
       - fixture:
-          file: link
+          path: link
           symlink: "${workdir}/target"
       - run:
           command: readlink -e ${workdir}/link
@@ -42,10 +42,10 @@ scenarios:
   - name: succeeds with -m on a missing path
     steps:
       - fixture:
-          file: target
+          path: target
           content: ""
       - fixture:
-          file: link
+          path: link
           symlink: "${workdir}/target"
       - run:
           command: readlink -m ${workdir}/a/b/c
@@ -59,10 +59,10 @@ scenarios:
     # can be asserted directly with a regex.
     steps:
       - fixture:
-          file: target
+          path: target
           content: ""
       - fixture:
-          file: link
+          path: link
           symlink: "${workdir}/target"
       - run:
           command: readlink -z ${workdir}/link

@@ -17,7 +17,7 @@ scenarios:
   - name: -A and --show-all are aliases
     steps:
       - fixture:
-          file: cat_nonprinting.bin
+          path: cat_nonprinting.bin
           base64: YQliAQoKf4AK
       - run:
           shell: true
@@ -33,7 +33,7 @@ scenarios:
   - name: -v and --show-nonprinting are aliases
     steps:
       - fixture:
-          file: cat_nonprinting.bin
+          path: cat_nonprinting.bin
           base64: YQliAQoKf4AK
       - run:
           shell: true
@@ -49,7 +49,7 @@ scenarios:
   - name: --show-all renders tabs as ^I, non-printing bytes, and $ line ends
     steps:
       - fixture:
-          file: cat_nonprinting.bin
+          path: cat_nonprinting.bin
           base64: YQliAQoKf4AK
       # tab -> ^I, 0x01 -> ^A, blank line -> $, DEL 0x7f -> ^?, 0x80 -> M-^@,
       # each line terminated with $. Verified against the installed cat applet.
@@ -63,7 +63,7 @@ scenarios:
   - name: --show-nonprinting leaves TAB alone and renders ^X, ^?, and M- notation
     steps:
       - fixture:
-          file: cat_nonprinting.bin
+          path: cat_nonprinting.bin
           base64: YQliAQoKf4AK
       # -v leaves the TAB as a raw tab; only control/DEL/high bytes are rendered
       # (0x01 -> ^A, 0x7f -> ^?, 0x80 -> M-^@). No trailing $ markers.

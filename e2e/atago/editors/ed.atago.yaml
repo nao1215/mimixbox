@@ -10,7 +10,7 @@ suite:
 scenarios:
   - name: prints the buffer with size
     steps:
-      - fixture: { file: buf.txt, content: "one\ntwo\nthree\n" }
+      - fixture: { path: buf.txt, content: "one\ntwo\nthree\n" }
       - run:
           command: "ed buf.txt"
           stdin: "1,$p\nq\n"
@@ -20,7 +20,7 @@ scenarios:
 
   - name: appends a line and writes it
     steps:
-      - fixture: { file: buf.txt, content: "one\ntwo\nthree\n" }
+      - fixture: { path: buf.txt, content: "one\ntwo\nthree\n" }
       - run:
           shell: true
           command: |
@@ -32,7 +32,7 @@ scenarios:
 
   - name: substitutes text on a line
     steps:
-      - fixture: { file: buf.txt, content: "one\ntwo\nthree\n" }
+      - fixture: { path: buf.txt, content: "one\ntwo\nthree\n" }
       - run:
           shell: true
           command: |

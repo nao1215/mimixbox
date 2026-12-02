@@ -7,7 +7,7 @@ suite:
 scenarios:
   - name: copies the file content
     steps:
-      - fixture: { file: install/src, content: "hello" }
+      - fixture: { path: install/src, content: "hello" }
       - run:
           shell: true
           command: install -m 640 install/src install/dst && printf '%s' "$(cat install/dst)"
@@ -18,7 +18,7 @@ scenarios:
 
   - name: sets the requested mode
     steps:
-      - fixture: { file: install/src, content: "hello" }
+      - fixture: { path: install/src, content: "hello" }
       - run:
           shell: true
           command: install -m 640 install/src install/dst2 && stat -c '%a' install/dst2

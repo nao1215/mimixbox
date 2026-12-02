@@ -16,7 +16,7 @@ scenarios:
   - name: number every line in every section with -h a -b a -f a
     steps:
       - fixture:
-          file: nl_sec.txt
+          path: nl_sec.txt
           content: "H1\n\\:\\:\\:\nHDR\n\\:\\:\nB1\n\\:\nF1\n"
       - run:
           command: nl -h a -b a -f a nl_sec.txt
@@ -28,7 +28,7 @@ scenarios:
   - name: number header (a) and body (t) but not footer (n)
     steps:
       - fixture:
-          file: nl_sec.txt
+          path: nl_sec.txt
           content: "H1\n\\:\\:\\:\nHDR\n\\:\\:\nB1\n\\:\nF1\n"
       - run:
           command: nl -h a -b t -f n nl_sec.txt
@@ -42,7 +42,7 @@ scenarios:
   - name: number every second blank line with -l 2
     steps:
       - fixture:
-          file: nl_blank.txt
+          path: nl_blank.txt
           content: "a\n\n\n\n\nb\n"
       - run:
           command: nl -b a -l 2 nl_blank.txt

@@ -7,8 +7,8 @@ suite:
 scenarios:
   - name: -n reports equality when the difference is past the byte limit
     steps:
-      - fixture: { file: cmp_gnu/a.txt, content: "abcXdef" }
-      - fixture: { file: cmp_gnu/b.txt, content: "abcYdef" }
+      - fixture: { path: cmp_gnu/a.txt, content: "abcXdef" }
+      - fixture: { path: cmp_gnu/b.txt, content: "abcYdef" }
       - run:
           shell: true
           command: cmp -n 3 cmp_gnu/a.txt cmp_gnu/b.txt; echo "rc=$?"
@@ -19,8 +19,8 @@ scenarios:
 
   - name: --bytes reports the difference within the byte limit
     steps:
-      - fixture: { file: cmp_gnu/a.txt, content: "abcXdef" }
-      - fixture: { file: cmp_gnu/b.txt, content: "abcYdef" }
+      - fixture: { path: cmp_gnu/a.txt, content: "abcXdef" }
+      - fixture: { path: cmp_gnu/b.txt, content: "abcYdef" }
       # Direct exec so the failing single command surfaces its real exit code.
       - run:
           command: cmp --bytes=4 ${workdir}/cmp_gnu/a.txt ${workdir}/cmp_gnu/b.txt
@@ -31,8 +31,8 @@ scenarios:
 
   - name: -i skips the first N bytes of both files
     steps:
-      - fixture: { file: cmp_gnu/skip_a.txt, content: "XXXcommon" }
-      - fixture: { file: cmp_gnu/skip_b.txt, content: "YYYcommon" }
+      - fixture: { path: cmp_gnu/skip_a.txt, content: "XXXcommon" }
+      - fixture: { path: cmp_gnu/skip_b.txt, content: "YYYcommon" }
       - run:
           shell: true
           command: cmp -i 3 cmp_gnu/skip_a.txt cmp_gnu/skip_b.txt; echo "rc=$?"
@@ -43,8 +43,8 @@ scenarios:
 
   - name: -i N:M skips N bytes of file1 and M of file2
     steps:
-      - fixture: { file: cmp_gnu/pair_a.txt, content: "_abZ" }
-      - fixture: { file: cmp_gnu/pair_b.txt, content: "___abQ" }
+      - fixture: { path: cmp_gnu/pair_a.txt, content: "_abZ" }
+      - fixture: { path: cmp_gnu/pair_b.txt, content: "___abQ" }
       - run:
           command: cmp -i 1:3 ${workdir}/cmp_gnu/pair_a.txt ${workdir}/cmp_gnu/pair_b.txt
       - assert:
@@ -54,8 +54,8 @@ scenarios:
 
   - name: -b prints the differing byte values in the message
     steps:
-      - fixture: { file: cmp_gnu/pb_a.txt, content: "first\nsecond\n" }
-      - fixture: { file: cmp_gnu/pb_b.txt, content: "first\nSECOND\n" }
+      - fixture: { path: cmp_gnu/pb_a.txt, content: "first\nsecond\n" }
+      - fixture: { path: cmp_gnu/pb_b.txt, content: "first\nSECOND\n" }
       - run:
           command: cmp -b ${workdir}/cmp_gnu/pb_a.txt ${workdir}/cmp_gnu/pb_b.txt
       - assert:

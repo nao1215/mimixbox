@@ -8,7 +8,7 @@ scenarios:
   - name: rejects a non-ext image
     steps:
       - fixture:
-          file: bad.img
+          path: bad.img
           content: "not a filesystem"
       - run:
           command: tune2fs -l bad.img

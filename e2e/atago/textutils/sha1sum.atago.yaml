@@ -16,7 +16,7 @@ scenarios:
   - name: get sha1sum of one file
     steps:
       - fixture:
-          file: sha1sum/1.txt
+          path: sha1sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: sha1sum ${workdir}/sha1sum/1.txt
@@ -28,7 +28,7 @@ scenarios:
   - name: cannot get sha1sum of one directory
     steps:
       - fixture:
-          file: sha1sum/1.txt
+          path: sha1sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: sha1sum ${workdir}/sha1sum
@@ -49,13 +49,13 @@ scenarios:
   - name: get sha1sum of three files
     steps:
       - fixture:
-          file: sha1sum/1.txt
+          path: sha1sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: sha1sum/2.txt
+          path: sha1sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: sha1sum/3.txt
+          path: sha1sum/3.txt
           content: "Dungeon Crusadearz\n"
       - run:
           command: sha1sum ${workdir}/sha1sum/1.txt ${workdir}/sha1sum/2.txt ${workdir}/sha1sum/3.txt
@@ -70,16 +70,16 @@ scenarios:
   - name: check sha1sum with --check option
     steps:
       - fixture:
-          file: sha1sum/1.txt
+          path: sha1sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: sha1sum/2.txt
+          path: sha1sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: sha1sum/3.txt
+          path: sha1sum/3.txt
           content: "Dungeon Crusadearz\n"
       - fixture:
-          file: sha1sum/checksum.txt
+          path: sha1sum/checksum.txt
           content: |
             9dc2936d38932f9ffc6738cb677e4a8722116070  ${workdir}/sha1sum/1.txt
             317e30648976d62fae4662fe4435e6568648e8a7  ${workdir}/sha1sum/2.txt
@@ -107,7 +107,7 @@ scenarios:
   - name: get sha1sum for pipe data and file at same time
     steps:
       - fixture:
-          file: sha1sum/1.txt
+          path: sha1sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           shell: true

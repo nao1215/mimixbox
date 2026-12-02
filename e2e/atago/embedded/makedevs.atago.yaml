@@ -10,7 +10,7 @@ scenarios:
   - name: creates the directory and file tree from a device table
     steps:
       - fixture:
-          file: table.txt
+          path: table.txt
           content: |
             # device table
             /dev d 755 0 0 0 0 0 0 0

@@ -10,8 +10,8 @@ suite:
 scenarios:
   - name: lists members
     steps:
-      - fixture: { file: a.txt, content: alpha }
-      - fixture: { file: b.txt, content: beta }
+      - fixture: { path: a.txt, content: alpha }
+      - fixture: { path: b.txt, content: beta }
       - run:
           shell: true
           command: ar rc lib.a a.txt b.txt && ar t lib.a
@@ -23,7 +23,7 @@ scenarios:
 
   - name: extracts a member
     steps:
-      - fixture: { file: a.txt, content: alpha }
+      - fixture: { path: a.txt, content: alpha }
       - run:
           shell: true
           command: ar rc lib2.a a.txt && mkdir -p out && cd out && ar x ../lib2.a && cat a.txt

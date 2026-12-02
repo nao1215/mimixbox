@@ -18,7 +18,7 @@ scenarios:
   - name: encodes the file contents
     steps:
       - fixture:
-          file: base64.txt
+          path: base64.txt
           content: "hello\n"
       - run:
           shell: true

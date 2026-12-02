@@ -10,7 +10,7 @@ scenarios:
   - name: overwrites and removes the file
     steps:
       - fixture:
-          file: shred_file
+          path: shred_file
           content: secret
       - run:
           shell: true

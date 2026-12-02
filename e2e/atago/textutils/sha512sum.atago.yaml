@@ -16,7 +16,7 @@ scenarios:
   - name: get sha512sum of one file
     steps:
       - fixture:
-          file: sha512sum/1.txt
+          path: sha512sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: sha512sum ${workdir}/sha512sum/1.txt
@@ -28,7 +28,7 @@ scenarios:
   - name: cannot get sha512sum of one directory
     steps:
       - fixture:
-          file: sha512sum/1.txt
+          path: sha512sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: sha512sum ${workdir}/sha512sum
@@ -49,13 +49,13 @@ scenarios:
   - name: get sha512sum of three files
     steps:
       - fixture:
-          file: sha512sum/1.txt
+          path: sha512sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: sha512sum/2.txt
+          path: sha512sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: sha512sum/3.txt
+          path: sha512sum/3.txt
           content: "Dungeon Crusadearz\n"
       - run:
           command: sha512sum ${workdir}/sha512sum/1.txt ${workdir}/sha512sum/2.txt ${workdir}/sha512sum/3.txt
@@ -70,16 +70,16 @@ scenarios:
   - name: check sha512sum with --check option
     steps:
       - fixture:
-          file: sha512sum/1.txt
+          path: sha512sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: sha512sum/2.txt
+          path: sha512sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: sha512sum/3.txt
+          path: sha512sum/3.txt
           content: "Dungeon Crusadearz\n"
       - fixture:
-          file: sha512sum/checksum.txt
+          path: sha512sum/checksum.txt
           content: |
             05eec7dcf412f63d5a291d019f6b3d62d4f8f5236592815ed171f7d6d0a7969f65a589a092740bd04a2f181d7d5a27ff36808e04a69bd84a854aad0a01da3612  ${workdir}/sha512sum/1.txt
             cb2389a103184f607973b1acd073dc15310c8172b03f340a52bdc3843621cf9fbc6263c7dbbd786ceb0244f5147a83aa32ce09a485f544093b7fc5c7533e564f  ${workdir}/sha512sum/2.txt
@@ -107,7 +107,7 @@ scenarios:
   - name: get sha512sum for pipe data and file at same time
     steps:
       - fixture:
-          file: sha512sum/1.txt
+          path: sha512sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           shell: true

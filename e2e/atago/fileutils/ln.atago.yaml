@@ -10,7 +10,7 @@ scenarios:
   - name: ln creates a hard link to the same content
     steps:
       - fixture:
-          file: ln/target.txt
+          path: ln/target.txt
           content: |
             content
       - run:
@@ -24,7 +24,7 @@ scenarios:
   - name: ln -s creates a symbolic link
     steps:
       - fixture:
-          file: ln/target.txt
+          path: ln/target.txt
           content: |
             content
       - run:

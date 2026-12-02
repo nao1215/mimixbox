@@ -14,7 +14,7 @@ scenarios:
   - name: get md5sum of one file
     steps:
       - fixture:
-          file: md5sum/1.txt
+          path: md5sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: md5sum ${workdir}/md5sum/1.txt
@@ -26,7 +26,7 @@ scenarios:
   - name: cannot get md5sum of one directory
     steps:
       - fixture:
-          file: md5sum/1.txt
+          path: md5sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: md5sum ${workdir}/md5sum
@@ -47,13 +47,13 @@ scenarios:
   - name: get md5sum of three files
     steps:
       - fixture:
-          file: md5sum/1.txt
+          path: md5sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: md5sum/2.txt
+          path: md5sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: md5sum/3.txt
+          path: md5sum/3.txt
           content: "Dungeon Crusadearz\n"
       - run:
           command: md5sum ${workdir}/md5sum/1.txt ${workdir}/md5sum/2.txt ${workdir}/md5sum/3.txt
@@ -68,16 +68,16 @@ scenarios:
   - name: check md5sum with --check option
     steps:
       - fixture:
-          file: md5sum/1.txt
+          path: md5sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: md5sum/2.txt
+          path: md5sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: md5sum/3.txt
+          path: md5sum/3.txt
           content: "Dungeon Crusadearz\n"
       - fixture:
-          file: md5sum/checksum.txt
+          path: md5sum/checksum.txt
           content: |
             d0d8ffef81b3c7160ac655d5939548c5  ${workdir}/md5sum/1.txt
             07e280ad4bd77b9321f0ce3386775019  ${workdir}/md5sum/2.txt
@@ -105,7 +105,7 @@ scenarios:
   - name: get md5sum for pipe data and file at same time
     steps:
       - fixture:
-          file: md5sum/1.txt
+          path: md5sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           shell: true

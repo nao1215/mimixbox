@@ -12,7 +12,7 @@ scenarios:
   - name: dos2unix keeps the original mode
     steps:
       - fixture:
-          file: d2u.txt
+          path: d2u.txt
           content: "a\r\nb\r\n"
           mode: "0600"
       - run:
@@ -28,7 +28,7 @@ scenarios:
   - name: unix2dos keeps the original mode
     steps:
       - fixture:
-          file: u2d.txt
+          path: u2d.txt
           content: "a\nb\n"
           mode: "0600"
       - run:

@@ -5,7 +5,7 @@ FROM golang:1.27-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e
 ENV ROOT=/go/app
 ENV IT_SHELL=/home/mimixbox/do_integration_test.sh
 # Pin atago to a tagged release for reproducible integration tests.
-ENV ATAGO_VERSION=v0.2.0
+ENV ATAGO_VERSION=v0.31.0
 WORKDIR ${ROOT}
 
 # 1) Setting root user password

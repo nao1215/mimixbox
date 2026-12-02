@@ -11,12 +11,12 @@ scenarios:
   - name: print lines common to both files
     steps:
       - fixture:
-          file: comm_a.txt
+          path: comm_a.txt
           content: |
             apple
             banana
       - fixture:
-          file: comm_b.txt
+          path: comm_b.txt
           content: |
             banana
             cherry

@@ -10,7 +10,7 @@ scenarios:
   - name: creates a hard link sharing contents
     steps:
       - fixture:
-          file: link_src
+          path: link_src
           content: data
       - run:
           shell: true

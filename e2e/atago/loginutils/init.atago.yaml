@@ -10,7 +10,7 @@ scenarios:
   - name: runs the inittab sysinit and wait actions
     steps:
       - fixture:
-          file: inittab
+          path: inittab
           content: |
             si::sysinit:echo SYSINIT
             l::wait:echo WAIT

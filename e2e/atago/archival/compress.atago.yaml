@@ -10,7 +10,7 @@ scenarios:
   - name: round-trips a file through compress and uncompress
     steps:
       - fixture:
-          file: data.txt
+          path: data.txt
           content: |
             compress me compress me compress me
       - run:

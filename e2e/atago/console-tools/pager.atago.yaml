@@ -37,7 +37,7 @@ scenarios:
       # The ShellSpec helper writes the file to a temp dir; use a fixture in the
       # isolated workdir instead.
       - fixture:
-          file: f
+          path: f
           content: |
             one
             two

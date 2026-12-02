@@ -18,7 +18,7 @@ scenarios:
   - name: convert an LF file to CRLF and reclassify it
     steps:
       - fixture:
-          file: unix2dos/1.txt
+          path: unix2dos/1.txt
           content: "abc\ndef\nghi\n"
       - run:
           shell: true
@@ -34,7 +34,7 @@ scenarios:
   - name: convert an LF file and exit success
     steps:
       - fixture:
-          file: unix2dos/1.txt
+          path: unix2dos/1.txt
           content: "abc\ndef\nghi\n"
       - run:
           shell: true
@@ -47,13 +47,13 @@ scenarios:
   - name: convert three LF files at once and reclassify each
     steps:
       - fixture:
-          file: unix2dos/1.txt
+          path: unix2dos/1.txt
           content: "abc\ndef\nghi\n"
       - fixture:
-          file: unix2dos/2.txt
+          path: unix2dos/2.txt
           content: "abc\ndef\nghi\n"
       - fixture:
-          file: unix2dos/3.txt
+          path: unix2dos/3.txt
           content: "abc\ndef\nghi\n"
       - run:
           shell: true
@@ -75,13 +75,13 @@ scenarios:
   - name: convert three LF files at once and exit success
     steps:
       - fixture:
-          file: unix2dos/1.txt
+          path: unix2dos/1.txt
           content: "abc\ndef\nghi\n"
       - fixture:
-          file: unix2dos/2.txt
+          path: unix2dos/2.txt
           content: "abc\ndef\nghi\n"
       - fixture:
-          file: unix2dos/3.txt
+          path: unix2dos/3.txt
           content: "abc\ndef\nghi\n"
       - run:
           shell: true
@@ -97,7 +97,7 @@ scenarios:
   - name: refuse a directory with a not-regular-file error
     steps:
       - fixture:
-          file: unix2dos/1.txt
+          path: unix2dos/1.txt
           content: "abc\ndef\nghi\n"
       - run:
           command: unix2dos ${workdir}/unix2dos
@@ -109,10 +109,10 @@ scenarios:
   - name: convert the two files but fail on the directory operand
     steps:
       - fixture:
-          file: unix2dos/1.txt
+          path: unix2dos/1.txt
           content: "abc\ndef\nghi\n"
       - fixture:
-          file: unix2dos/3.txt
+          path: unix2dos/3.txt
           content: "abc\ndef\nghi\n"
       - run:
           command: unix2dos ${workdir}/unix2dos/1.txt ${workdir}/unix2dos ${workdir}/unix2dos/3.txt

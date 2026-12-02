@@ -7,8 +7,8 @@ suite:
 scenarios:
   - name: prints nothing and succeeds on identical files
     steps:
-      - fixture: { file: cmp/a.txt, content: "abc\n" }
-      - fixture: { file: cmp/same.txt, content: "abc\n" }
+      - fixture: { path: cmp/a.txt, content: "abc\n" }
+      - fixture: { path: cmp/same.txt, content: "abc\n" }
       - run:
           shell: true
           command: cmp cmp/a.txt cmp/same.txt; echo "rc=$?"
@@ -19,8 +19,8 @@ scenarios:
 
   - name: reports the first differing byte and line on differing files
     steps:
-      - fixture: { file: cmp/a.txt, content: "abc\n" }
-      - fixture: { file: cmp/diff.txt, content: "abd\n" }
+      - fixture: { path: cmp/a.txt, content: "abc\n" }
+      - fixture: { path: cmp/diff.txt, content: "abd\n" }
       # Direct exec so the failing single command surfaces its real exit code.
       - run:
           command: cmp ${workdir}/cmp/a.txt ${workdir}/cmp/diff.txt
@@ -31,8 +31,8 @@ scenarios:
 
   - name: cmp -s prints nothing but exits non-zero
     steps:
-      - fixture: { file: cmp/a.txt, content: "abc\n" }
-      - fixture: { file: cmp/diff.txt, content: "abd\n" }
+      - fixture: { path: cmp/a.txt, content: "abc\n" }
+      - fixture: { path: cmp/diff.txt, content: "abd\n" }
       - run:
           shell: true
           command: cmp -s cmp/a.txt cmp/diff.txt; echo "rc=$?"

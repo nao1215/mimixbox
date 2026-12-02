@@ -15,7 +15,7 @@ scenarios:
   - name: egrep matches the same lines as grep -E over the same file
     steps:
       - fixture:
-          file: fixture.txt
+          path: fixture.txt
           content: |
             apple
             banana
@@ -33,7 +33,7 @@ scenarios:
   - name: fgrep matches the same lines as grep -F over the same file
     steps:
       - fixture:
-          file: fixture.txt
+          path: fixture.txt
           content: |
             apple
             banana

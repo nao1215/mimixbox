@@ -11,9 +11,9 @@ suite:
 scenarios:
   - name: applies a unified diff
     steps:
-      - fixture: { file: f.txt, content: "one\ntwo\nthree\n" }
+      - fixture: { path: f.txt, content: "one\ntwo\nthree\n" }
       - fixture:
-          file: p.diff
+          path: p.diff
           content: |
             --- ${workdir}/f.txt
             +++ ${workdir}/f.txt

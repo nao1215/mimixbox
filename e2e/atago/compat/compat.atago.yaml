@@ -28,7 +28,7 @@ scenarios:
 
   - name: busybox dispatches to an applet
     steps:
-      - fixture: { file: f, content: "hello\n" }
+      - fixture: { path: f, content: "hello\n" }
       - run:
           shell: true
           command: busybox cat f

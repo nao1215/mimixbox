@@ -10,7 +10,7 @@ scenarios:
   - name: print the first 10 lines
     steps:
       - fixture:
-          file: head.txt
+          path: head.txt
           content: |
             1
             2
@@ -44,7 +44,7 @@ scenarios:
   - name: print the first N lines
     steps:
       - fixture:
-          file: head.txt
+          path: head.txt
           content: |
             1
             2

@@ -12,13 +12,13 @@ scenarios:
       # ShellSpec created 20-b before 10-a to prove alphabetical ordering, not
       # creation order, drives execution.
       - fixture:
-          file: parts/20-b
+          path: parts/20-b
           mode: "0755"
           content: |
             #!/bin/sh
             echo B
       - fixture:
-          file: parts/10-a
+          path: parts/10-a
           mode: "0755"
           content: |
             #!/bin/sh

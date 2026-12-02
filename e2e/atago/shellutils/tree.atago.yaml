@@ -10,10 +10,10 @@ scenarios:
       # tree's body uses multibyte box-drawing chars; we assert only the ASCII
       # summary line, which confirms the traversal counted every entry.
       - fixture:
-          file: sub/leaf.txt
+          path: sub/leaf.txt
           content: ""
       - fixture:
-          file: root.txt
+          path: root.txt
           content: ""
       - run:
           shell: true
@@ -26,10 +26,10 @@ scenarios:
   - name: tree exits successfully on a readable directory
     steps:
       - fixture:
-          file: sub/leaf.txt
+          path: sub/leaf.txt
           content: ""
       - fixture:
-          file: root.txt
+          path: root.txt
           content: ""
       - run:
           shell: true

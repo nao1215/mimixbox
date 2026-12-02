@@ -11,7 +11,7 @@ suite:
 scenarios:
   - name: deletes a character and writes the file
     steps:
-      - fixture: { file: a.txt, content: "hello\nworld\n" }
+      - fixture: { path: a.txt, content: "hello\nworld\n" }
       - run:
           shell: true
           command: |
@@ -23,7 +23,7 @@ scenarios:
 
   - name: inserts text and writes the file
     steps:
-      - fixture: { file: b.txt, content: "bar\n" }
+      - fixture: { path: b.txt, content: "bar\n" }
       - run:
           shell: true
           command: |
@@ -48,7 +48,7 @@ scenarios:
     steps:
       # Up-arrow (ESC [ A) must not be treated as 'A' (append); the file with the
       # following '!' must stay unchanged after :wq.
-      - fixture: { file: a.txt, content: "hello\nworld\n" }
+      - fixture: { path: a.txt, content: "hello\nworld\n" }
       - run:
           shell: true
           command: |
@@ -60,7 +60,7 @@ scenarios:
 
   - name: duplicates a line with yy then p
     steps:
-      - fixture: { file: yp.txt, content: "one\ntwo\n" }
+      - fixture: { path: yp.txt, content: "one\ntwo\n" }
       - run:
           shell: true
           command: |
@@ -72,7 +72,7 @@ scenarios:
 
   - name: applies a count to an edit (2x)
     steps:
-      - fixture: { file: cd.txt, content: "abcdef\n" }
+      - fixture: { path: cd.txt, content: "abcdef\n" }
       - run:
           shell: true
           command: |
@@ -84,7 +84,7 @@ scenarios:
 
   - name: undoes the last change with u
     steps:
-      - fixture: { file: u.txt, content: "keepme\n" }
+      - fixture: { path: u.txt, content: "keepme\n" }
       - run:
           shell: true
           command: |
@@ -98,7 +98,7 @@ scenarios:
     steps:
       # /foo lands on the first match (line 2); n moves to the next (line 4); dd
       # deletes that line.
-      - fixture: { file: sn.txt, content: "x\nfoo\ny\nfoo\nz\n" }
+      - fixture: { path: sn.txt, content: "x\nfoo\ny\nfoo\nz\n" }
       - run:
           shell: true
           command: |

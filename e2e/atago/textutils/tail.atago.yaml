@@ -11,7 +11,7 @@ scenarios:
   - name: print the last 10 lines
     steps:
       - fixture:
-          file: tail.txt
+          path: tail.txt
           content: |
             1
             2
@@ -45,7 +45,7 @@ scenarios:
   - name: print the last N lines
     steps:
       - fixture:
-          file: tail.txt
+          path: tail.txt
           content: |
             1
             2
@@ -104,7 +104,7 @@ scenarios:
   - name: print data appended while following
     steps:
       - fixture:
-          file: follow.txt
+          path: follow.txt
           content: |
             start
       # Append more data shortly after tail starts following, then bound tail

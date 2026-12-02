@@ -18,7 +18,7 @@ scenarios:
   - name: convert a CRLF file to LF and reclassify it
     steps:
       - fixture:
-          file: dos2unix/1.txt
+          path: dos2unix/1.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - run:
           shell: true
@@ -34,7 +34,7 @@ scenarios:
   - name: convert a CRLF file and exit success
     steps:
       - fixture:
-          file: dos2unix/1.txt
+          path: dos2unix/1.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - run:
           shell: true
@@ -47,13 +47,13 @@ scenarios:
   - name: convert three CRLF files at once and reclassify each
     steps:
       - fixture:
-          file: dos2unix/1.txt
+          path: dos2unix/1.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - fixture:
-          file: dos2unix/2.txt
+          path: dos2unix/2.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - fixture:
-          file: dos2unix/3.txt
+          path: dos2unix/3.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - run:
           shell: true
@@ -75,13 +75,13 @@ scenarios:
   - name: convert three CRLF files at once and exit success
     steps:
       - fixture:
-          file: dos2unix/1.txt
+          path: dos2unix/1.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - fixture:
-          file: dos2unix/2.txt
+          path: dos2unix/2.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - fixture:
-          file: dos2unix/3.txt
+          path: dos2unix/3.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - run:
           shell: true
@@ -100,7 +100,7 @@ scenarios:
       # targets the directory itself. Single command -> direct exec for the real
       # non-zero exit.
       - fixture:
-          file: dos2unix/1.txt
+          path: dos2unix/1.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - run:
           command: dos2unix ${workdir}/dos2unix
@@ -112,10 +112,10 @@ scenarios:
   - name: convert the two files but fail on the directory operand
     steps:
       - fixture:
-          file: dos2unix/1.txt
+          path: dos2unix/1.txt
           content: "abc\r\ndef\r\nghi\r\n"
       - fixture:
-          file: dos2unix/3.txt
+          path: dos2unix/3.txt
           content: "abc\r\ndef\r\nghi\r\n"
       # Two files + one directory is still a single dos2unix command -> direct
       # exec. Converted files print to stdout; the skipped directory to stderr.

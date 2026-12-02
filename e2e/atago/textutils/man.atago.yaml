@@ -11,7 +11,7 @@ scenarios:
   - name: show a plain manual page
     steps:
       - fixture:
-          file: man/man1/foo.1
+          path: man/man1/foo.1
           content: |
             FOO(1)
             the foo page
@@ -41,7 +41,7 @@ scenarios:
   - name: report a missing page with exit 16
     steps:
       - fixture:
-          file: man/man1/foo.1
+          path: man/man1/foo.1
           content: |
             FOO(1)
             the foo page

@@ -10,8 +10,8 @@ suite:
 scenarios:
   - name: print only the combined total with --total=only
     steps:
-      - fixture: { file: wc_a.txt, content: "a\nb\nc\n" }
-      - fixture: { file: wc_b.txt, content: "x\n" }
+      - fixture: { path: wc_a.txt, content: "a\nb\nc\n" }
+      - fixture: { path: wc_b.txt, content: "x\n" }
       - run:
           command: wc --total=only wc_a.txt wc_b.txt
       - assert:
@@ -21,8 +21,8 @@ scenarios:
 
   - name: suppress the total line with --total=never
     steps:
-      - fixture: { file: wc_a.txt, content: "a\nb\nc\n" }
-      - fixture: { file: wc_b.txt, content: "x\n" }
+      - fixture: { path: wc_a.txt, content: "a\nb\nc\n" }
+      - fixture: { path: wc_b.txt, content: "x\n" }
       - run:
           command: wc --total=never "${workdir}/wc_a.txt" "${workdir}/wc_b.txt"
       - assert:
@@ -32,7 +32,7 @@ scenarios:
 
   - name: print a total even for one file with --total=always
     steps:
-      - fixture: { file: wc_a.txt, content: "a\nb\nc\n" }
+      - fixture: { path: wc_a.txt, content: "a\nb\nc\n" }
       - run:
           command: wc --total=always "${workdir}/wc_a.txt"
       - assert:
@@ -42,8 +42,8 @@ scenarios:
 
   - name: read a NUL-separated name list with --files0-from
     steps:
-      - fixture: { file: wc_a.txt, content: "a\nb\nc\n" }
-      - fixture: { file: wc_b.txt, content: "x\n" }
+      - fixture: { path: wc_a.txt, content: "a\nb\nc\n" }
+      - fixture: { path: wc_b.txt, content: "x\n" }
       - run:
           shell: true
           command: printf '%s\0%s\0' "${workdir}/wc_a.txt" "${workdir}/wc_b.txt" > wc_list.nul
@@ -56,8 +56,8 @@ scenarios:
 
   - name: read the name list from standard input with --files0-from=-
     steps:
-      - fixture: { file: wc_a.txt, content: "a\nb\nc\n" }
-      - fixture: { file: wc_b.txt, content: "x\n" }
+      - fixture: { path: wc_a.txt, content: "a\nb\nc\n" }
+      - fixture: { path: wc_b.txt, content: "x\n" }
       - run:
           shell: true
           command: printf '%s\0%s\0' "${workdir}/wc_a.txt" "${workdir}/wc_b.txt" | wc --files0-from=-
@@ -68,8 +68,8 @@ scenarios:
 
   - name: combine --files0-from with --total=only
     steps:
-      - fixture: { file: wc_a.txt, content: "a\nb\nc\n" }
-      - fixture: { file: wc_b.txt, content: "x\n" }
+      - fixture: { path: wc_a.txt, content: "a\nb\nc\n" }
+      - fixture: { path: wc_b.txt, content: "x\n" }
       - run:
           shell: true
           command: printf '%s\0%s\0' "${workdir}/wc_a.txt" "${workdir}/wc_b.txt" > wc_list.nul

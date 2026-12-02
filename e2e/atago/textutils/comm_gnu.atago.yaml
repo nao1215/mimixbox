@@ -13,13 +13,13 @@ scenarios:
   - name: separate the columns with --output-delimiter
     steps:
       - fixture:
-          file: comm_gnu/a.txt
+          path: comm_gnu/a.txt
           content: |
             apple
             banana
             cherry
       - fixture:
-          file: comm_gnu/b.txt
+          path: comm_gnu/b.txt
           content: |
             banana
             cherry
@@ -48,10 +48,10 @@ scenarios:
     steps:
       # za.txt = "apple\x00banana\x00", zb.txt = "banana\x00date\x00" (base64).
       - fixture:
-          file: comm_gnu/za.txt
+          path: comm_gnu/za.txt
           base64: YXBwbGUAYmFuYW5hAA==
       - fixture:
-          file: comm_gnu/zb.txt
+          path: comm_gnu/zb.txt
           base64: YmFuYW5hAGRhdGUA
       - run:
           shell: true
@@ -64,12 +64,12 @@ scenarios:
   - name: report an unsorted input on stderr and fail with --check-order
     steps:
       - fixture:
-          file: comm_gnu/unsorted.txt
+          path: comm_gnu/unsorted.txt
           content: |
             cherry
             banana
       - fixture:
-          file: comm_gnu/b.txt
+          path: comm_gnu/b.txt
           content: |
             banana
             cherry

@@ -11,7 +11,7 @@ suite:
 scenarios:
   - name: dumps a user attribute set by setfattr (or skips without xattr support)
     steps:
-      - fixture: { file: file.txt, content: "" }
+      - fixture: { path: file.txt, content: "" }
       # Helper falls back to a printed 'skipped' line when xattrs are unsupported;
       # the '||' / fallback makes this a shell pipeline -> shell:true. Either path
       # produces a line containing 'user.demo'.

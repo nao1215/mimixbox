@@ -10,7 +10,7 @@ scenarios:
   - name: removes a single file
     steps:
       - fixture:
-          file: unlink.txt
+          path: unlink.txt
           content: x
       - run:
           shell: true

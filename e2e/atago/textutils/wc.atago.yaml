@@ -11,7 +11,7 @@ scenarios:
   - name: count lines/words/bytes of one file
     steps:
       - fixture:
-          file: game.txt
+          path: game.txt
           content: |
             NieR Replicant ver.1.22474487139...
             NieR:Automata
@@ -33,7 +33,7 @@ scenarios:
   - name: count only lines with --lines
     steps:
       - fixture:
-          file: game.txt
+          path: game.txt
           content: |
             NieR Replicant ver.1.22474487139...
             NieR:Automata
@@ -51,7 +51,7 @@ scenarios:
   - name: count only bytes with --bytes
     steps:
       - fixture:
-          file: game.txt
+          path: game.txt
           content: |
             NieR Replicant ver.1.22474487139...
             NieR:Automata
@@ -69,7 +69,7 @@ scenarios:
   - name: report the longest line with --max-line-length
     steps:
       - fixture:
-          file: game.txt
+          path: game.txt
           content: |
             NieR Replicant ver.1.22474487139...
             NieR:Automata
@@ -87,7 +87,7 @@ scenarios:
   - name: count an empty file as all zeros
     steps:
       - fixture:
-          file: empty.txt
+          path: empty.txt
           content: ""
       - run:
           command: wc empty.txt
@@ -99,10 +99,10 @@ scenarios:
   - name: count three files and print a total
     steps:
       - fixture:
-          file: empty.txt
+          path: empty.txt
           content: ""
       - fixture:
-          file: game.txt
+          path: game.txt
           content: |
             NieR Replicant ver.1.22474487139...
             NieR:Automata
@@ -111,7 +111,7 @@ scenarios:
             DARK SOULS
             SHADOW HEARTS
       - fixture:
-          file: metal.txt
+          path: metal.txt
           content: |
             MEGADETH
             GALNERYUS
@@ -139,7 +139,7 @@ scenarios:
   - name: count only the file operand, ignoring pipe data
     steps:
       - fixture:
-          file: game.txt
+          path: game.txt
           content: |
             NieR Replicant ver.1.22474487139...
             NieR:Automata
@@ -171,7 +171,7 @@ scenarios:
   - name: count the file but zero the directory when given both
     steps:
       - fixture:
-          file: game.txt
+          path: game.txt
           content: |
             NieR Replicant ver.1.22474487139...
             NieR:Automata
