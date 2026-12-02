@@ -8,7 +8,7 @@ scenarios:
   - name: resolves an existing file to its absolute path
     steps:
       - fixture:
-          file: file.txt
+          path: file.txt
           content: ""
       - run:
           command: realpath file.txt

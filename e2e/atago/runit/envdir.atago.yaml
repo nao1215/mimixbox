@@ -10,7 +10,7 @@ scenarios:
   - name: sets a variable from a directory file
     steps:
       - fixture:
-          file: env/GREETING
+          path: env/GREETING
           content: |
             hello
       - run:

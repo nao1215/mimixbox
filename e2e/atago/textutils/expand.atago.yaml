@@ -30,7 +30,7 @@ scenarios:
   - name: converts tabs in the file
     steps:
       - fixture:
-          file: expand.txt
+          path: expand.txt
           content: "a\tb\n"
       - run:
           shell: true

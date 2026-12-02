@@ -39,7 +39,7 @@ scenarios:
 
   - name: dpkg-deb -c lists package contents
     steps:
-      - fixture: { file: hello.deb, from: hello.deb }
+      - fixture: { path: hello.deb, from: hello.deb }
       - run:
           shell: true
           command: dpkg-deb -c hello.deb | grep -q 'usr/bin/hello' && printf 'has-hello\n'
@@ -49,7 +49,7 @@ scenarios:
 
   - name: dpkg-deb -f prints a control field
     steps:
-      - fixture: { file: hello.deb, from: hello.deb }
+      - fixture: { path: hello.deb, from: hello.deb }
       - run:
           shell: true
           command: dpkg-deb -f hello.deb Package
@@ -59,7 +59,7 @@ scenarios:
 
   - name: dpkg -x extracts the data tarball path-safely
     steps:
-      - fixture: { file: hello.deb, from: hello.deb }
+      - fixture: { path: hello.deb, from: hello.deb }
       - run:
           shell: true
           command: |
@@ -71,7 +71,7 @@ scenarios:
 
   - name: dpkg rejects unsupported database operations
     steps:
-      - fixture: { file: hello.deb, from: hello.deb }
+      - fixture: { path: hello.deb, from: hello.deb }
       - run:
           shell: true
           command: |

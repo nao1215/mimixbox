@@ -13,7 +13,7 @@ scenarios:
   - name: stop following once the watched process exits
     steps:
       - fixture:
-          file: follow_pid.txt
+          path: follow_pid.txt
           content: |
             start
       - run:

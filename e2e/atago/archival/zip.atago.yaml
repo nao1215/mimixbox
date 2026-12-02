@@ -9,7 +9,7 @@ suite:
 scenarios:
   - name: lists a zipped file via unzip -l
     steps:
-      - fixture: { file: a.txt, content: zipped }
+      - fixture: { path: a.txt, content: zipped }
       - run:
           shell: true
           command: zip out.zip a.txt >/dev/null && unzip -l out.zip
@@ -19,7 +19,7 @@ scenarios:
 
   - name: round-trips a file through zip and unzip
     steps:
-      - fixture: { file: a.txt, content: zipped }
+      - fixture: { path: a.txt, content: zipped }
       - run:
           shell: true
           command: |

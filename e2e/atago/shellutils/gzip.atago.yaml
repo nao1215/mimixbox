@@ -8,7 +8,7 @@ scenarios:
   - name: compresses and decompresses back to the original
     steps:
       - fixture:
-          file: g.txt
+          path: g.txt
           content: "hello gzip roundtrip\n"
       - run:
           shell: true

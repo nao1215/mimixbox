@@ -9,7 +9,7 @@ scenarios:
   - name: prints a path relative to --relative-to
     steps:
       - fixture:
-          file: a/b/.keep
+          path: a/b/.keep
           content: ""
       - run:
           command: realpath --relative-to ${workdir}/a ${workdir}/a/b

@@ -12,7 +12,7 @@ scenarios:
   - name: prints name and size via --printf with no trailing newline
     steps:
       - fixture:
-          file: stat_file
+          path: stat_file
           content: hello
       - run:
           shell: true
@@ -25,7 +25,7 @@ scenarios:
   - name: interprets backslash escapes in --printf
     steps:
       - fixture:
-          file: stat_file
+          path: stat_file
           content: hello
       - run:
           shell: true
@@ -38,7 +38,7 @@ scenarios:
   - name: appends a trailing newline for --format
     steps:
       - fixture:
-          file: stat_file
+          path: stat_file
           content: hello
       - run:
           shell: true
@@ -51,7 +51,7 @@ scenarios:
   - name: prints a single space-separated terse line
     steps:
       - fixture:
-          file: stat_file
+          path: stat_file
           content: hello
       - run:
           shell: true
@@ -64,7 +64,7 @@ scenarios:
   - name: reports the size as the second terse field
     steps:
       - fixture:
-          file: stat_file
+          path: stat_file
           content: hello
       - run:
           shell: true

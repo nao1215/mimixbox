@@ -12,7 +12,7 @@ scenarios:
   - name: number each line of a file
     steps:
       - fixture:
-          file: nl.txt
+          path: nl.txt
           content: |
             sh
             ash
@@ -28,7 +28,7 @@ scenarios:
   - name: number the single line read from pipe data
     steps:
       - fixture:
-          file: nl.txt
+          path: nl.txt
           content: |
             sh
             ash
@@ -46,7 +46,7 @@ scenarios:
   - name: number only the file operand, ignoring pipe data
     steps:
       - fixture:
-          file: nl.txt
+          path: nl.txt
           content: |
             sh
             ash
@@ -63,14 +63,14 @@ scenarios:
   - name: number lines across two files
     steps:
       - fixture:
-          file: nl.txt
+          path: nl.txt
           content: |
             sh
             ash
             csh
             bash
       - fixture:
-          file: nl2.txt
+          path: nl2.txt
           content: |
             fish
             zsh
@@ -84,7 +84,7 @@ scenarios:
   - name: number heredoc then file via a redirect
     steps:
       - fixture:
-          file: nl.txt
+          path: nl.txt
           content: |
             sh
             ash
@@ -108,7 +108,7 @@ scenarios:
   - name: number heredoc then file via a redirect with success status
     steps:
       - fixture:
-          file: nl.txt
+          path: nl.txt
           content: |
             sh
             ash

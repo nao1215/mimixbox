@@ -10,7 +10,7 @@ suite:
 scenarios:
   - name: sets an attribute that getfattr can read back (or skips without xattr support)
     steps:
-      - fixture: { file: file.txt, content: "" }
+      - fixture: { path: file.txt, content: "" }
       - run:
           shell: true
           command: |
@@ -26,7 +26,7 @@ scenarios:
 
   - name: rejects mutually exclusive -n and -x
     steps:
-      - fixture: { file: file.txt, content: "" }
+      - fixture: { path: file.txt, content: "" }
       # Error case -> direct exec.
       - run:
           command: setfattr -n user.k -x user.k file.txt

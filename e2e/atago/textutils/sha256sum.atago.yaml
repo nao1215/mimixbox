@@ -16,7 +16,7 @@ scenarios:
   - name: get sha256sum of one file
     steps:
       - fixture:
-          file: sha256sum/1.txt
+          path: sha256sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: sha256sum ${workdir}/sha256sum/1.txt
@@ -28,7 +28,7 @@ scenarios:
   - name: cannot get sha256sum of one directory
     steps:
       - fixture:
-          file: sha256sum/1.txt
+          path: sha256sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           command: sha256sum ${workdir}/sha256sum
@@ -49,13 +49,13 @@ scenarios:
   - name: get sha256sum of three files
     steps:
       - fixture:
-          file: sha256sum/1.txt
+          path: sha256sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: sha256sum/2.txt
+          path: sha256sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: sha256sum/3.txt
+          path: sha256sum/3.txt
           content: "Dungeon Crusadearz\n"
       - run:
           command: sha256sum ${workdir}/sha256sum/1.txt ${workdir}/sha256sum/2.txt ${workdir}/sha256sum/3.txt
@@ -70,16 +70,16 @@ scenarios:
   - name: check sha256sum with --check option
     steps:
       - fixture:
-          file: sha256sum/1.txt
+          path: sha256sum/1.txt
           content: "Dungeon of Regalias\n"
       - fixture:
-          file: sha256sum/2.txt
+          path: sha256sum/2.txt
           content: "DEMONION\n"
       - fixture:
-          file: sha256sum/3.txt
+          path: sha256sum/3.txt
           content: "Dungeon Crusadearz\n"
       - fixture:
-          file: sha256sum/checksum.txt
+          path: sha256sum/checksum.txt
           content: |
             5f2864b5833190b07b0b95228682ff5ec43a13a2a3f31514c57d5c92aa3fb2e7  ${workdir}/sha256sum/1.txt
             833d8136112b60552a0f83165a2ebffeac4b0c0249480d651ea58b9073ec925b  ${workdir}/sha256sum/2.txt
@@ -107,7 +107,7 @@ scenarios:
   - name: get sha256sum for pipe data and file at same time
     steps:
       - fixture:
-          file: sha256sum/1.txt
+          path: sha256sum/1.txt
           content: "Dungeon of Regalias\n"
       - run:
           shell: true

@@ -10,11 +10,11 @@ scenarios:
   - name: merges the shadow hash into the passwd line
     steps:
       - fixture:
-          file: passwd
+          path: passwd
           content: |
             alice:x:1000:1000:Alice:/home/alice:/bin/sh
       - fixture:
-          file: shadow
+          path: shadow
           content: |
             alice:$6$abc$HASH:19000:0:99999:7:::
       - run:

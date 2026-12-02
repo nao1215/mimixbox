@@ -9,7 +9,7 @@ suite:
 scenarios:
   - name: creates and extracts an archive
     steps:
-      - fixture: { file: src/a.txt, content: alpha }
+      - fixture: { path: src/a.txt, content: alpha }
       - run:
           shell: true
           command: |
@@ -23,7 +23,7 @@ scenarios:
 
   - name: lists archive contents
     steps:
-      - fixture: { file: src/a.txt, content: alpha }
+      - fixture: { path: src/a.txt, content: alpha }
       - run:
           shell: true
           command: |

@@ -10,7 +10,7 @@ scenarios:
   - name: print the lines in reverse order
     steps:
       - fixture:
-          file: tac.txt
+          path: tac.txt
           content: |
             first
             second

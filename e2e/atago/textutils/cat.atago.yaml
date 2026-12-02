@@ -12,7 +12,7 @@ scenarios:
   - name: show shell family name
     steps:
       - fixture:
-          file: cat.txt
+          path: cat.txt
           content: |
             sh
             ash
@@ -33,7 +33,7 @@ scenarios:
   - name: show shell family name with line numbers
     steps:
       - fixture:
-          file: cat.txt
+          path: cat.txt
           content: |
             sh
             ash
@@ -63,7 +63,7 @@ scenarios:
   - name: cat only the file operand, ignoring pipe data
     steps:
       - fixture:
-          file: cat.txt
+          path: cat.txt
           content: |
             sh
             ash
@@ -84,14 +84,14 @@ scenarios:
   - name: concatenate two files
     steps:
       - fixture:
-          file: cat.txt
+          path: cat.txt
           content: |
             sh
             ash
             csh
             bash
       - fixture:
-          file: cat2.txt
+          path: cat2.txt
           content: |
             fish
             zsh
@@ -112,14 +112,14 @@ scenarios:
   - name: concatenate two files with line numbers
     steps:
       - fixture:
-          file: cat.txt
+          path: cat.txt
           content: |
             sh
             ash
             csh
             bash
       - fixture:
-          file: cat2.txt
+          path: cat2.txt
           content: |
             fish
             zsh
@@ -134,7 +134,7 @@ scenarios:
   - name: concatenate a heredoc and a file via redirect
     steps:
       - fixture:
-          file: cat.txt
+          path: cat.txt
           content: |
             sh
             ash

@@ -10,7 +10,7 @@ scenarios:
   - name: finds a weak password in the wordlist
     steps:
       - fixture:
-          file: words.txt
+          path: words.txt
           content: |
             alpha
             secret

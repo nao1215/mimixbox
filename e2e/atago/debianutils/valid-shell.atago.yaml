@@ -22,7 +22,7 @@ scenarios:
   - name: accepts a file listing existing shells
     steps:
       - fixture:
-          file: shells.txt
+          path: shells.txt
           content: |
             /bin/sh
             /bin/bash

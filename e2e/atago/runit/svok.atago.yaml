@@ -9,7 +9,7 @@ suite:
 scenarios:
   - name: succeeds for a supervised service
     steps:
-      - fixture: { file: svc/supervise/ok, content: "" }
+      - fixture: { path: svc/supervise/ok, content: "" }
       - run:
           command: svok svc
       - assert:
@@ -18,7 +18,7 @@ scenarios:
   - name: returns 100 for an unsupervised service
     steps:
       # The 'down' dir exists but has no supervise/ok, so svok returns 100.
-      - fixture: { file: down/.keep, content: "" }
+      - fixture: { path: down/.keep, content: "" }
       - run:
           command: svok down
       - assert:

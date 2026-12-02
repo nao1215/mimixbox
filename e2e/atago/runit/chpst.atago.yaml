@@ -10,7 +10,7 @@ scenarios:
   - name: loads an environment directory
     steps:
       - fixture:
-          file: env/HELLO
+          path: env/HELLO
           content: |
             world
       - run:

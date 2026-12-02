@@ -10,7 +10,7 @@ scenarios:
   - name: prints the size with a custom format
     steps:
       - fixture:
-          file: stat_file
+          path: stat_file
           content: hello
       - run:
           command: stat -c %s ${workdir}/stat_file

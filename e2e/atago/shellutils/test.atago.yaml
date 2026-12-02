@@ -38,7 +38,7 @@ scenarios:
   - name: file existence is true for an existing file
     steps:
       - fixture:
-          file: file.txt
+          path: file.txt
           content: ""
       - run:
           shell: true

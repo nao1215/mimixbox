@@ -10,7 +10,7 @@ suite:
 scenarios:
   - name: round-trips a file through -o and -i
     steps:
-      - fixture: { file: in/file.txt, content: payload }
+      - fixture: { path: in/file.txt, content: payload }
       - run:
           shell: true
           command: |
@@ -26,7 +26,7 @@ scenarios:
 
   - name: lists archive contents with -i -t
     steps:
-      - fixture: { file: in/file.txt, content: payload }
+      - fixture: { path: in/file.txt, content: payload }
       - run:
           shell: true
           command: |

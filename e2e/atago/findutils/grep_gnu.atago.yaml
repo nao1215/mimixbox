@@ -13,7 +13,7 @@ scenarios:
   - name: prints trailing context with -A1
     steps:
       - fixture:
-          file: grep_gnu/ctx.txt
+          path: grep_gnu/ctx.txt
           content: |
             1
             2
@@ -32,7 +32,7 @@ scenarios:
   - name: prints leading context with -B1
     steps:
       - fixture:
-          file: grep_gnu/ctx2.txt
+          path: grep_gnu/ctx2.txt
           content: |
             a
             MATCH
@@ -49,7 +49,7 @@ scenarios:
   - name: prints surrounding context with -C1
     steps:
       - fixture:
-          file: grep_gnu/ctx2.txt
+          path: grep_gnu/ctx2.txt
           content: |
             a
             MATCH
@@ -67,7 +67,7 @@ scenarios:
   - name: separates non-contiguous groups with --
     steps:
       - fixture:
-          file: grep_gnu/groups.txt
+          path: grep_gnu/groups.txt
           content: |
             MATCH
             b
@@ -145,7 +145,7 @@ scenarios:
   - name: prints byte offsets with -b
     steps:
       - fixture:
-          file: grep_gnu/off.txt
+          path: grep_gnu/off.txt
           content: |
             aaa
             bbb

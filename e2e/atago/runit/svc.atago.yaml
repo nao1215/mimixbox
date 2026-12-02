@@ -9,7 +9,7 @@ suite:
 scenarios:
   - name: writes the down control character
     steps:
-      - fixture: { file: svc/supervise/control, content: "" }
+      - fixture: { path: svc/supervise/control, content: "" }
       # Helper chains 'svc -d DIR; cat control' with ';' -> shell:true.
       - run:
           shell: true
@@ -21,7 +21,7 @@ scenarios:
 
   - name: requires a control command
     steps:
-      - fixture: { file: s2/supervise/control, content: "" }
+      - fixture: { path: s2/supervise/control, content: "" }
       - run:
           command: svc s2
       - assert:

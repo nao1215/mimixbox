@@ -9,7 +9,7 @@ scenarios:
     # TestLogreadFile: write sys.log with two lines, then `logread sys.log`.
     steps:
       - fixture:
-          file: sys.log
+          path: sys.log
           content: |
             msg one
             msg two

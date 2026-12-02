@@ -21,7 +21,7 @@ scenarios:
   - name: matches lines from a file
     steps:
       - fixture:
-          file: fruits.txt
+          path: fruits.txt
           content: |
             apple
             banana
@@ -36,7 +36,7 @@ scenarios:
   - name: counts matching lines with -c
     steps:
       - fixture:
-          file: fruits.txt
+          path: fruits.txt
           content: |
             apple
             banana

@@ -29,7 +29,7 @@ scenarios:
   - name: fsync succeeds on an existing file
     steps:
       - fixture:
-          file: f.txt
+          path: f.txt
           content: "data\n"
       - run:
           shell: true

@@ -9,8 +9,8 @@ suite:
 scenarios:
   - name: writes the up control character
     steps:
-      - fixture: { file: svc/supervise/control, content: "" }
-      - fixture: { file: svc/supervise/ok, content: "" }
+      - fixture: { path: svc/supervise/control, content: "" }
+      - fixture: { path: svc/supervise/ok, content: "" }
       # Helper chains 'sv up DIR; cat control' with ';' -> shell:true.
       - run:
           shell: true
@@ -22,8 +22,8 @@ scenarios:
 
   - name: reports a running service
     steps:
-      - fixture: { file: svc2/supervise/ok, content: "" }
-      - fixture: { file: svc2/supervise/pid, content: "99\n" }
+      - fixture: { path: svc2/supervise/ok, content: "" }
+      - fixture: { path: svc2/supervise/pid, content: "99\n" }
       - run:
           command: sv status svc2
       - assert:

@@ -10,8 +10,8 @@ suite:
 scenarios:
   - name: reports a change in normal format
     steps:
-      - fixture: { file: a, content: "one\ntwo\nthree\n" }
-      - fixture: { file: b, content: "one\n2\nthree\n" }
+      - fixture: { path: a, content: "one\ntwo\nthree\n" }
+      - fixture: { path: b, content: "one\n2\nthree\n" }
       - run: { command: "diff a b" }
       - assert:
           exit_code: 1
@@ -19,8 +19,8 @@ scenarios:
 
   - name: is silent and succeeds for identical files
     steps:
-      - fixture: { file: a, content: "one\ntwo\nthree\n" }
-      - fixture: { file: c, content: "one\ntwo\nthree\n" }
+      - fixture: { path: a, content: "one\ntwo\nthree\n" }
+      - fixture: { path: c, content: "one\ntwo\nthree\n" }
       - run: { command: "diff a c" }
       - assert:
           exit_code: 0
@@ -28,8 +28,8 @@ scenarios:
 
   - name: reports briefly with -q
     steps:
-      - fixture: { file: a, content: "one\ntwo\nthree\n" }
-      - fixture: { file: b, content: "one\n2\nthree\n" }
+      - fixture: { path: a, content: "one\ntwo\nthree\n" }
+      - fixture: { path: b, content: "one\n2\nthree\n" }
       - run: { command: "diff -q a b" }
       - assert:
           exit_code: 1
