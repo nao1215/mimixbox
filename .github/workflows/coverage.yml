@@ -41,8 +41,6 @@ jobs:
       # same pinned action ref the integration_test workflow uses.
       - name: Install atago
         uses: nao1215/setup-atago@5dca90fe652651408ccd1c2aee030767484482a9 # v0.1.5
-        with:
-          version: v0.31.0
 
       # Combines unit-test coverage with self-hosted E2E coverage (the E2E suite
       # runs a `go build -cover` mimixbox and collects covdata via GOCOVERDIR),

@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Mutation testing runs gomagi instead of gremlins. The packages that compute are mutated whole on every pull request that changes Go code, not only weekly; the run takes about a minute and a half.
+- The end-to-end suite runs with the latest atago release in CI as well as locally; CI no longer pins one atago version.
 
 ## [0.42.7] - 2026-11-19
 

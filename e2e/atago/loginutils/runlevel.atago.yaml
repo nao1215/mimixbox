@@ -10,11 +10,14 @@ suite:
 scenarios:
   - name: reports a runlevel or unknown
     steps:
-      # runlevel's exit status depends on the host utmp, so only the produced
-      # output line is asserted (matching the ShellSpec 'line 1 matches *').
+      # runlevel's exit status depends on the host utmp: 0 with a run-level
+      # record, 1 ('unknown') without one. Both documented codes are accepted;
+      # any other code (a crash, a usage error) still fails the scenario.
       - run:
           command: runlevel
       - assert:
+          exit_code:
+            in: [0, 1]
           stdout:
             line: 1
             matches: ".+"
