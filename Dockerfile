@@ -4,8 +4,9 @@
 FROM golang:1.27-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0 AS builder
 ENV ROOT=/go/app
 ENV IT_SHELL=/home/mimixbox/do_integration_test.sh
-# Pin atago to a tagged release for reproducible integration tests.
-ENV ATAGO_VERSION=v0.31.0
+# The specs follow the newest atago, as in CI; override with
+# --build-arg ATAGO_VERSION=vX.Y.Z to reproduce a run with one release.
+ARG ATAGO_VERSION=latest
 WORKDIR ${ROOT}
 
 # 1) Setting root user password
@@ -18,7 +19,7 @@ RUN apt-get update && \
     apt-get -y install --no-install-recommends sudo file && \
     rm -rf /var/lib/apt/lists/*
 
-# Install atago (pinned tag) for the integration tests. atago requires a newer
+# Install atago for the integration tests. atago requires a newer
 # Go than this image's toolchain, so GOTOOLCHAIN=auto lets `go install` fetch
 # the toolchain atago declares while mimixbox itself keeps building with the
 # image's pinned one.
