@@ -72,9 +72,9 @@ lint: ## Run golangci-lint
 	golangci-lint run ./...
 
 tools: ## Install the development tools this repo drives (atago, himorime)
-	# @latest on purpose: locally we want to find out immediately when a new
-	# atago breaks a spec. CI pins an exact version (see the "Install atago"
-	# step in .github/workflows/) so a build stays reproducible.
+	# @latest on purpose: the specs follow the newest atago, locally and in CI
+	# (the "Install atago" steps in .github/workflows/ install the latest
+	# release too), so a new atago that breaks a spec shows up at once.
 	go install github.com/nao1215/atago@latest
 	go install github.com/nao1215/himorime@latest
 
