@@ -1,6 +1,6 @@
 module github.com/nao1215/mimixbox
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/GehirnInc/crypt v0.0.0-20230320061759-8cc1b52080c5
