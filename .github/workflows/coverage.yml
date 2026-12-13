@@ -40,7 +40,7 @@ jobs:
       # coverage-instrumented mimixbox. atago is the runner; install it with the
       # same pinned action ref the integration_test workflow uses.
       - name: Install atago
-        uses: nao1215/setup-atago@e573acee4be10bbfc6089f3319cb406918d566fa # v0.1.6
+        uses: nao1215/setup-atago@952c21b9196bfa87f3b457b0cd8d0c7de3cc459d # v0.1.7
 
       # Combines unit-test coverage with self-hosted E2E coverage (the E2E suite
       # runs a `go build -cover` mimixbox and collects covdata via GOCOVERDIR),
