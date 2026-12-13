@@ -1,7 +1,7 @@
 # Pin the base image to a specific tag and digest so builds are reproducible and not
 # affected by a silently moving `golang:latest`. Matches the toolchain declared
 # in go.mod (go 1.26.x).
-FROM golang:1.27-bookworm@sha256:dc0963f32053e4bc451d24d87e3892d42d01021b61f093e98eb95c0352bb84b0 AS builder
+FROM golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS builder
 ENV ROOT=/go/app
 ENV IT_SHELL=/home/mimixbox/do_integration_test.sh
 # The specs follow the newest atago, as in CI; override with
