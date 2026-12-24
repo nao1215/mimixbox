@@ -7,11 +7,11 @@ import (
 	"errors"
 	"os"
 	"os/exec"
-	"strconv"
 	"strings"
 	"syscall"
 
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 	"golang.org/x/sys/unix"
 )
 
@@ -186,13 +186,13 @@ func resolve(spec string) (uid, gid int, err error) {
 		if len(f) < 4 || f[0] != name {
 			continue
 		}
-		u, err1 := strconv.Atoi(f[2])
-		g, err2 := strconv.Atoi(f[3])
+		u, err1 := mb.ParseID(f[2])
+		g, err2 := mb.ParseID(f[3])
 		if err1 != nil || err2 != nil {
 			return 0, 0, errors.New("user " + name + " has an invalid uid/gid")
 		}
 		if group != "" {
-			if g, err = strconv.Atoi(group); err != nil {
+			if g, err = mb.ParseID(group); err != nil {
 				return 0, 0, errors.New("invalid group id: " + group)
 			}
 		}

@@ -13,6 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Mutation testing runs gomagi instead of gremlins. The packages that compute are mutated whole on every pull request that changes Go code, not only weekly; the run takes about a minute and a half.
 - The end-to-end suite runs with the latest atago release in CI as well as locally; CI no longer pins one atago version.
 
+### Fixed
+
+- `tar -x` no longer writes outside the destination through a symlink in the archive. It refuses an entry behind a symlink that is absolute or contains `..`, and restores such symlinks as they are after the other entries, as GNU tar does.
+- `dpkg -x` and `dpkg-deb -x` refuse a symlink whose target contains `..`, such as `a/../b`. Two such links in one package could lead out of the destination, and later files were written there.
+- `su`, `login`, `setuidgid` and `chpst -u` reject a uid or gid outside 0..4294967294. They cut 4294967296 to 0 and ran the program as root.
+- `chrt` rejects a priority or PID that does not fit in 32 bits, `setlogcons` a terminal over 255 and `setkeycodes` a keycode over 2147483647. They cut the number down and applied a different one.
+
 ## [0.42.7] - 2026-11-19
 
 ### Fixed

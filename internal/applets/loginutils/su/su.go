@@ -9,12 +9,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"syscall"
 
 	"github.com/nao1215/mimixbox/internal/auth"
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 )
 
 // Command is the su applet.
@@ -149,8 +149,8 @@ func resolve(name string) (account, error) {
 		if len(f) < 7 || f[0] != name {
 			continue
 		}
-		uid, err1 := strconv.Atoi(f[2])
-		gid, err2 := strconv.Atoi(f[3])
+		uid, err1 := mb.ParseID(f[2])
+		gid, err2 := mb.ParseID(f[3])
 		if err1 != nil || err2 != nil {
 			return account{}, fmt.Errorf("user %q has an invalid uid/gid", name)
 		}

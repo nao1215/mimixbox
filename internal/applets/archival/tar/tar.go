@@ -13,6 +13,8 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
+	"strings"
 
 	"github.com/nao1215/mimixbox/internal/command"
 )
@@ -244,6 +246,18 @@ func (c *Command) doExtract(stdio command.IO, opts options) error {
 		dest = "."
 	}
 
+	var later deferredLinks
+	err = extractAll(stdio, tr, dest, opts.verbose, &later)
+	// As in GNU tar, the links are restored even when an entry failed.
+	if cerr := later.create(); err == nil {
+		err = cerr
+	}
+	return err
+}
+
+// extractAll writes every entry of tr under dest, except for the symlinks that
+// could lead out of it, which it leaves in later.
+func extractAll(stdio command.IO, tr *tar.Reader, dest string, verbose bool, later *deferredLinks) error {
 	for {
 		hdr, err := tr.Next()
 		if err == io.EOF {
@@ -252,10 +266,77 @@ func (c *Command) doExtract(stdio command.IO, opts options) error {
 		if err != nil {
 			return err
 		}
-		if err := extractEntry(stdio, tr, dest, hdr, opts.verbose); err != nil {
+		target, err := safeJoin(dest, hdr.Name)
+		if err != nil {
+			return err
+		}
+		if linkname, ok := later.covering(target); ok {
+			return fmt.Errorf("refusing to extract %q through the symlink to %q", hdr.Name, linkname)
+		}
+		if hdr.Typeflag == tar.TypeSymlink && leadsUp(hdr.Linkname) {
+			if verbose {
+				_, _ = fmt.Fprintln(stdio.Err, hdr.Name)
+			}
+			later.add(target, hdr.Linkname)
+			continue
+		}
+		if err := extractEntry(stdio, tr, dest, hdr, verbose); err != nil {
 			return err
 		}
 	}
+}
+
+// leadsUp reports whether a symlink to linkname could lead out of the directory
+// it is in. One that cannot only ever leads further down.
+func leadsUp(linkname string) bool {
+	return filepath.IsAbs(linkname) || slices.Contains(strings.Split(linkname, "/"), "..")
+}
+
+// deferredLinks holds the symlinks that could lead out of the destination.
+// Archives rightly contain such links, so they are restored as they are, but
+// only after the last entry, so that no entry is written through one.
+type deferredLinks struct {
+	targets   []string          // where to create them, in archive order
+	linknames map[string]string // what each points at, by target
+}
+
+func (d *deferredLinks) add(target, linkname string) {
+	if d.linknames == nil {
+		d.linknames = map[string]string{}
+	}
+	d.targets = append(d.targets, target)
+	d.linknames[target] = linkname
+}
+
+// covering returns what the deferred link that path is, or is behind, points at.
+func (d *deferredLinks) covering(path string) (string, bool) {
+	for {
+		if linkname, ok := d.linknames[path]; ok {
+			return linkname, true
+		}
+		parent := filepath.Dir(path)
+		if parent == path {
+			return "", false
+		}
+		path = parent
+	}
+}
+
+// create makes the links. All their parent directories are made before the
+// first link: os.Symlink replaces nothing, so no link can then end up on the
+// path of the next one, whatever name the archive uses for that path.
+func (d *deferredLinks) create() error {
+	for _, target := range d.targets {
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil { // #nosec G301 -- as for the parents of regular files in extractEntry
+			return err
+		}
+	}
+	for _, target := range d.targets {
+		if err := os.Symlink(d.linknames[target], target); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // extractEntry writes a single archive entry safely under dest, rejecting paths

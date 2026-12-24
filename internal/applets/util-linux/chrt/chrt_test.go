@@ -103,3 +103,22 @@ func TestPolicyName(t *testing.T) {
 		}
 	}
 }
+
+// The kernel takes both numbers as 32-bit integers, so a larger one must be
+// refused rather than cut to a different priority or process.
+func TestRejectsNumbersOutOfRange(t *testing.T) {
+	for _, args := range [][]string{
+		{"-f", "4294967346", "echo"},
+		{"-f", "-p", "4294967346", "1234"},
+		{"-f", "-p", "50", "4294967296"},
+		{"-p", "4294967296"},
+	} {
+		captured := withStubs(t, schedFIFO, 50)
+		if _, err := run(t, args...); err == nil {
+			t.Errorf("chrt %v should fail", args)
+		}
+		if captured.pid != -999 {
+			t.Errorf("chrt %v set %+v", args, *captured)
+		}
+	}
+}

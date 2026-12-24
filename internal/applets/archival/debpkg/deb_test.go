@@ -280,3 +280,65 @@ func contains(s []string, want string) bool {
 	}
 	return false
 }
+
+// TestExtractDoesNotWriteThroughSymlinks plants links that read as inside the
+// destination and lead out of it through one another.
+func TestExtractDoesNotWriteThroughSymlinks(t *testing.T) {
+	up := tarEntry{name: "./up", mode: 0o777, typeflag: tar.TypeSymlink, linkname: "."}
+	escape := tarEntry{name: "./escape", mode: 0o777, typeflag: tar.TypeSymlink, linkname: "up/.."}
+	planted := tarEntry{name: "./escape/planted", mode: 0o644, body: "pwned"}
+	victim := tarEntry{name: "./taken", typeflag: tar.TypeLink, linkname: "escape/victim"}
+	overwrite := tarEntry{name: "./taken", mode: 0o644, body: "pwned"}
+	for name, entries := range map[string][]tarEntry{
+		"link it passes through first": {up, escape, planted},
+		"link it passes through last":  {escape, up, planted},
+		"hard link to a file outside":  {up, escape, victim, overwrite},
+	} {
+		t.Run(name, func(t *testing.T) {
+			root := t.TempDir()
+			dest := filepath.Join(root, "dest")
+			if err := os.WriteFile(filepath.Join(root, "victim"), []byte("mine"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			control := buildTarGz(t, []tarEntry{{name: "./control", mode: 0o644, body: "Package: evil\n"}})
+			pkg, err := Read(bytes.NewReader(buildDeb(t, control, buildTarGz(t, entries))))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if err := pkg.Extract(dest); err == nil {
+				t.Error("Extract succeeded, want the link refused")
+			}
+			if _, err := os.Stat(filepath.Join(root, "planted")); err == nil {
+				t.Error("a file was written outside the destination")
+			}
+			if got, err := os.ReadFile(filepath.Join(root, "victim")); err != nil || string(got) != "mine" {
+				t.Errorf("the file outside the destination holds %q (%v)", got, err)
+			}
+		})
+	}
+}
+
+// TestExtractKeepsSymlinks checks that ordinary links are restored.
+func TestExtractKeepsSymlinks(t *testing.T) {
+	links := map[string]string{
+		"usr/lib/libx.so": "libx.so.1", "usr/bin": "./tools", "usr/share/x": "doc/x",
+	}
+	entries := []tarEntry{{name: "./usr/lib/libx.so.1", mode: 0o644, body: "lib"}}
+	for name, target := range links {
+		entries = append(entries, tarEntry{name: "./" + name, mode: 0o777, typeflag: tar.TypeSymlink, linkname: target})
+	}
+	control := buildTarGz(t, []tarEntry{{name: "./control", mode: 0o644, body: "Package: ok\n"}})
+	pkg, err := Read(bytes.NewReader(buildDeb(t, control, buildTarGz(t, entries))))
+	if err != nil {
+		t.Fatal(err)
+	}
+	dest := t.TempDir()
+	if err := pkg.Extract(dest); err != nil {
+		t.Fatal(err)
+	}
+	for name, target := range links {
+		if got, err := os.Readlink(filepath.Join(dest, name)); err != nil || got != target {
+			t.Errorf("%s -> %q (%v), want %q", name, got, err, target)
+		}
+	}
+}

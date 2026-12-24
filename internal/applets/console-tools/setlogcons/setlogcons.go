@@ -4,6 +4,7 @@ package setlogcons
 
 import (
 	"context"
+	"math"
 	"os"
 	"strconv"
 	"unsafe"
@@ -32,6 +33,9 @@ const (
 
 // setFn is indirected so the ioctl can be tested without a console.
 var setFn = func(n int) error {
+	if n < 0 || n > math.MaxUint8 {
+		return unix.EINVAL
+	}
 	f, err := os.Open("/dev/console") //nolint:gosec // the system console
 	if err != nil {
 		return err
@@ -62,7 +66,7 @@ func (c *Command) Run(_ context.Context, stdio command.IO, args []string) error 
 
 	n := 0
 	if rest := fs.Args(); len(rest) > 0 {
-		if n, err = strconv.Atoi(rest[0]); err != nil || n < 0 {
+		if n, err = strconv.Atoi(rest[0]); err != nil || n < 0 || n > math.MaxUint8 { // the ioctl takes N in one byte
 			return command.Failuref("invalid virtual terminal number: %q", rest[0])
 		}
 	}

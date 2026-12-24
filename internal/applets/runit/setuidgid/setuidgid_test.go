@@ -67,3 +67,29 @@ func TestErrors(t *testing.T) {
 		t.Errorf("no args should fail")
 	}
 }
+
+// An ID the kernel cannot hold must be refused: cut to 32 bits, 4294967296 is
+// root, and 4294967295 (also spelled -1) is the kernel's "no ID".
+func TestRejectsIDOutOfRange(t *testing.T) {
+	for _, row := range []string{
+		"evil:x:4294967296:100::/:/bin/sh",
+		"evil:x:100:4294967296::/:/bin/sh",
+		"evil:x:4294967295:100::/:/bin/sh",
+		"evil:x:100:4294967295::/:/bin/sh",
+		"evil:x:-1:100::/:/bin/sh",
+		"evil:x:100:-1::/:/bin/sh",
+	} {
+		t.Run(row, func(t *testing.T) {
+			call := setup(t)
+			if err := os.WriteFile(passwdPath, []byte(row+"\n"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if err := run(t, "evil", "prog"); err == nil {
+				t.Error("an ID outside the uid_t range should fail")
+			}
+			if call.prog != "" {
+				t.Error("the program must not run")
+			}
+		})
+	}
+}

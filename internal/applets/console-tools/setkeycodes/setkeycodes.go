@@ -72,11 +72,11 @@ func (c *Command) Run(_ context.Context, stdio command.IO, args []string) error 
 		if err != nil || scancode < 0 {
 			return command.Failuref("invalid scancode: %q", rest[i])
 		}
-		keycode, err := strconv.Atoi(rest[i+1])
+		keycode, err := strconv.ParseInt(rest[i+1], 10, 32)
 		if err != nil || keycode < 0 {
 			return command.Failuref("invalid keycode: %q", rest[i+1])
 		}
-		if err := setKeycodeFn(int(scancode), keycode); err != nil {
+		if err := setKeycodeFn(int(scancode), int(keycode)); err != nil {
 			return command.Failuref("cannot set scancode %s: %v", rest[i], err)
 		}
 	}
