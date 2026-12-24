@@ -378,8 +378,8 @@ func extractEntry(stdio command.IO, tr *tar.Reader, dest string, hdr *tar.Header
 // against path-traversal entries ("../../etc/passwd").
 func safeJoin(dest, name string) (string, error) {
 	target := filepath.Join(dest, name)
-	cleanDest := filepath.Clean(dest) + string(os.PathSeparator)
-	if target != filepath.Clean(dest) && !hasPrefix(target, cleanDest) {
+	rel, err := filepath.Rel(filepath.Clean(dest), target)
+	if err != nil || rel == ".." || hasPrefix(rel, ".."+string(os.PathSeparator)) {
 		return "", fmt.Errorf("entry %q is outside the destination directory", name)
 	}
 	return target, nil

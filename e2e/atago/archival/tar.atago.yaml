@@ -21,6 +21,21 @@ scenarios:
           exit_code: 0
           stdout: { equals: "alpha" }
 
+  - name: extracts into the working directory without -C
+    steps:
+      - fixture: { path: src/a.txt, content: alpha }
+      - run:
+          shell: true
+          command: |
+            tar -c -f out.tar -C "${workdir}" src
+            mkdir -p dest
+            cd dest
+            tar -x -f ../out.tar
+            cat src/a.txt
+      - assert:
+          exit_code: 0
+          stdout: { equals: "alpha" }
+
   - name: lists archive contents
     steps:
       - fixture: { path: src/a.txt, content: alpha }
