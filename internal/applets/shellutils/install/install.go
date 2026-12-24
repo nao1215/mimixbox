@@ -15,6 +15,7 @@ import (
 	"strconv"
 
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 )
 
 // Command is the install applet.
@@ -303,11 +304,11 @@ func setOwnership(dest string, opts options) error {
 // lookupUID resolves a user name or numeric uid to its integer uid.
 func lookupUID(owner string) (int, bool) {
 	if u, err := user.Lookup(owner); err == nil {
-		if uid, err := strconv.Atoi(u.Uid); err == nil {
+		if uid, err := mb.ParseID(u.Uid); err == nil {
 			return uid, true
 		}
 	}
-	if uid, err := strconv.Atoi(owner); err == nil {
+	if uid, err := mb.ParseID(owner); err == nil {
 		return uid, true
 	}
 	return 0, false
@@ -316,11 +317,11 @@ func lookupUID(owner string) (int, bool) {
 // lookupGID resolves a group name or numeric gid to its integer gid.
 func lookupGID(group string) (int, bool) {
 	if g, err := user.LookupGroup(group); err == nil {
-		if gid, err := strconv.Atoi(g.Gid); err == nil {
+		if gid, err := mb.ParseID(g.Gid); err == nil {
 			return gid, true
 		}
 	}
-	if gid, err := strconv.Atoi(group); err == nil {
+	if gid, err := mb.ParseID(group); err == nil {
 		return gid, true
 	}
 	return 0, false

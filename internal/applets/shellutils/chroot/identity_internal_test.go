@@ -164,6 +164,61 @@ func TestResolveIdentity(t *testing.T) {
 	}
 }
 
+// TestResolveIdentityRejectsIDOutOfRange verifies that an ID the kernel cannot
+// hold is refused wherever it comes from. Cut to 32 bits, 4294967296 is root,
+// and 4294967295 is the kernel's "no ID".
+func TestResolveIdentityRejectsIDOutOfRange(t *testing.T) {
+	t.Parallel()
+	const (
+		passwd = `wrapuid:x:4294967296:1000::/:/bin/sh
+wrapgid:x:1000:4294967296::/:/bin/sh
+nouid:x:4294967295:1000::/:/bin/sh
+negative:x:-1:1000::/:/bin/sh
+`
+		group = `wrapped:x:4294967296:
+nogid:x:4294967295:
+negative:x:-1:
+`
+	)
+	tests := []struct {
+		userSpec  string
+		groupsCSV string
+		want      string
+	}{
+		{"4294967296", "", `invalid user: "4294967296"`},
+		{"4294967295", "", `invalid user: "4294967295"`},
+		{"1000:4294967296", "", `invalid group: "4294967296"`},
+		{"1000:4294967295", "", `invalid group: "4294967295"`},
+		{"1000:1000", "10,4294967296", `invalid group: "4294967296"`},
+		{"wrapuid", "", `invalid user: "wrapuid"`},
+		{"wrapgid", "", `invalid user: "wrapgid"`},
+		{"nouid", "", `invalid user: "nouid"`},
+		{"negative", "", `invalid user: "negative"`},
+		{"1000:wrapped", "", `invalid group: "wrapped"`},
+		{"1000:nogid", "", `invalid group: "nogid"`},
+		{"1000:negative", "", `invalid group: "negative"`},
+		{"1000:1000", "wrapped", `invalid group: "wrapped"`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.userSpec+" "+tt.groupsCSV, func(t *testing.T) {
+			t.Parallel()
+			got, err := resolveIdentity(tt.userSpec, tt.groupsCSV,
+				strings.NewReader(passwd), strings.NewReader(group))
+			if err == nil {
+				t.Fatalf("resolveIdentity = %+v, want an error", got)
+			}
+			if err.Error() != tt.want {
+				t.Errorf("error = %q, want %q", err, tt.want)
+			}
+		})
+	}
+
+	got, err := resolveIdentity("4294967294:4294967294", "4294967294", nil, nil)
+	if err != nil || got.uid != 4294967294 || got.gid != 4294967294 || got.groups[0] != 4294967294 {
+		t.Errorf("the largest usable ID = %+v, %v, want it to resolve", got, err)
+	}
+}
+
 // TestResolveIdentityNilDatabases verifies that with no jail passwd/group files
 // only numeric IDs resolve and name lookups fail deterministically.
 func TestResolveIdentityNilDatabases(t *testing.T) {

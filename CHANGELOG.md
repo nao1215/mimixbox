@@ -19,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `tar -x` no longer writes outside the destination through a symlink in the archive. It refuses an entry behind a symlink that is absolute or contains `..`, and restores such symlinks as they are after the other entries, as GNU tar does.
 - `dpkg -x` and `dpkg-deb -x` refuse a symlink whose target contains `..`, such as `a/../b`. Two such links in one package could lead out of the destination, and later files were written there.
 - `su`, `login`, `setuidgid` and `chpst -u` reject a uid or gid outside 0..4294967294. They cut 4294967296 to 0 and ran the program as root.
+- `chown`, `chgrp`, `install -o`/`-g` and `chroot --userspec`/`--groups` reject a uid or gid outside 0..4294967294. They took 4294967296 as 0 (root), and `chown 4294967295` changed nothing but exited 0.
 - `chrt` rejects a priority or PID that does not fit in 32 bits, `setlogcons` a terminal over 255 and `setkeycodes` a keycode over 2147483647. They cut the number down and applied a different one.
 
 ## [0.42.7] - 2026-11-19

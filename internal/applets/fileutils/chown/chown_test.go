@@ -294,3 +294,52 @@ func TestHelpSections(t *testing.T) {
 		}
 	}
 }
+
+// TestRunRejectsIDOutOfRange verifies that an ID the kernel cannot hold is
+// refused. Cut to 32 bits, 4294967296 is root, and 4294967295 (also spelled -1)
+// is the kernel's "leave unchanged". The IDs that wrap to the caller's own make
+// the chown succeed without root when they are not refused.
+func TestRunRejectsIDOutOfRange(t *testing.T) {
+	t.Parallel()
+	uid, gid, _ := currentIDs(t)
+	wrap := func(id int) string { return strconv.FormatInt(int64(id)+1<<32, 10) }
+
+	tests := []struct {
+		spec string
+		want string
+	}{
+		{"4294967296", "chown: invalid user: '4294967296'\n"},
+		{"4294967295", "chown: invalid user: '4294967295'\n"},
+		{"-1", "chown: invalid user: '-1'\n"},
+		{wrap(uid), "chown: invalid user: '" + wrap(uid) + "'\n"},
+		{":4294967296", "chown: invalid group: ':4294967296'\n"},
+		{":4294967295", "chown: invalid group: ':4294967295'\n"},
+		{":-1", "chown: invalid group: ':-1'\n"},
+		{":" + wrap(gid), "chown: invalid group: ':" + wrap(gid) + "'\n"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.spec, func(t *testing.T) {
+			t.Parallel()
+			file := filepath.Join(t.TempDir(), "f.txt")
+			if err := os.WriteFile(file, []byte("x\n"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			_, errOut, err := run(t, "--", tt.spec, file)
+			if err == nil {
+				t.Errorf("chown %s succeeded, want an error", tt.spec)
+			}
+			if errOut != tt.want {
+				t.Errorf("stderr = %q, want %q", errOut, tt.want)
+			}
+		})
+	}
+}
+
+// TestParseOwnerLargestID verifies that the largest usable ID still resolves.
+func TestParseOwnerLargestID(t *testing.T) {
+	t.Parallel()
+	uid, gid, err := parseOwner("4294967294:4294967294")
+	if err != nil || uid != 4294967294 || gid != 4294967294 {
+		t.Errorf("parseOwner = (%d, %d, %v), want 4294967294 for both", uid, gid, err)
+	}
+}
