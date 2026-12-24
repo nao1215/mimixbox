@@ -24,3 +24,11 @@ scenarios:
             contains:
               - "Usage: adduser"
               - "account"
+  - name: refuses a UID that does not fit in 32 bits
+    steps:
+      - run:
+          command: adduser -u 4294967296 mimixbox_e2e_user
+      - assert:
+          exit_code: 1
+          stderr:
+            contains: "invalid UID: ID out of range"

@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 )
 
 // Command is the addgroup applet.
@@ -69,6 +70,9 @@ func (c *Command) Run(_ context.Context, stdio command.IO, args []string) error 
 
 	newGID := *gid
 	if fs.Changed("gid") {
+		if _, err := mb.ParseID(strconv.Itoa(newGID)); err != nil {
+			return command.Failuref("invalid GID: %v", err)
+		}
 		if byGID[newGID] {
 			return command.Failuref("GID %d is already in use", newGID)
 		}

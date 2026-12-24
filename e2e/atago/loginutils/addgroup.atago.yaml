@@ -16,3 +16,11 @@ scenarios:
             contains: "Usage: addgroup"
           stderr:
             empty: true
+  - name: refuses a GID that does not fit in 32 bits
+    steps:
+      - run:
+          command: addgroup --gid 4294967296 mimixbox_e2e_group
+      - assert:
+          exit_code: 1
+          stderr:
+            contains: "invalid GID: ID out of range"

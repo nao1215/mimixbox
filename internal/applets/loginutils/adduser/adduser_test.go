@@ -102,3 +102,29 @@ func TestErrors(t *testing.T) {
 		t.Errorf("missing user name should fail")
 	}
 }
+
+// An ID the kernel's 32-bit uid_t cannot hold would name another account once
+// cut down: 4294967296 would be root.
+func TestRejectsIDOutOfRange(t *testing.T) {
+	const (
+		passwd = "root:x:0:0:root:/root:/bin/sh\n"
+		shadow = "root:x:19000:0:99999:7:::\n"
+		groups = "root:x:0:\nbig:x:4294967296:\n"
+	)
+	pw, sh, gr := fixtures(t, passwd, shadow, groups)
+	for _, args := range [][]string{
+		{"-u", "-1", "alice"}, {"-u", "4294967295", "alice"}, {"-u", "4294967296", "alice"}, {"-G", "big", "alice"},
+	} {
+		if err := run(t, args...); err == nil {
+			t.Errorf("adduser %v should fail", args)
+		}
+	}
+	for path, want := range map[string]string{pw: passwd, sh: shadow, gr: groups} {
+		if got, err := os.ReadFile(path); err != nil || string(got) != want {
+			t.Errorf("%s = %q, %v, want it unchanged", path, got, err)
+		}
+	}
+	if err := run(t, "-u", "4294967294", "alice"); err != nil {
+		t.Errorf("the largest UID should work: %v", err)
+	}
+}
