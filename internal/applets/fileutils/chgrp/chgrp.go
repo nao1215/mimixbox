@@ -9,9 +9,9 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
-	"strconv"
 
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 )
 
 // Command is the chgrp applet.
@@ -72,12 +72,12 @@ func (c *Command) Run(_ context.Context, stdio command.IO, args []string) error 
 // second return value reports whether the group could be resolved.
 func lookupGid(group string) (int, bool) {
 	if g, err := user.LookupGroup(group); err == nil {
-		if gid, err := strconv.Atoi(g.Gid); err == nil {
+		if gid, err := mb.ParseID(g.Gid); err == nil {
 			return gid, true
 		}
 	}
 	// Fall back to a numeric gid even if it has no /etc/group entry.
-	if gid, err := strconv.Atoi(group); err == nil {
+	if gid, err := mb.ParseID(group); err == nil {
 		return gid, true
 	}
 	return 0, false

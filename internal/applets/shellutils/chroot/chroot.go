@@ -9,11 +9,11 @@ import (
 	"io"
 	"os"
 	"os/exec"
-	"strconv"
 	"strings"
 	"syscall"
 
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 )
 
 // Command is the chroot applet.
@@ -244,7 +244,7 @@ func lookupUser(name string, users map[string]passwdEntry) (uid, primaryGID int,
 	if e, ok := users[name]; ok {
 		return e.uid, e.gid, nil
 	}
-	if n, perr := strconv.Atoi(name); perr == nil && n >= 0 {
+	if n, perr := mb.ParseID(name); perr == nil {
 		return n, -1, nil
 	}
 	return 0, -1, fmt.Errorf("invalid user: %q", name)
@@ -255,7 +255,7 @@ func lookupGroup(name string, groups map[string]int) (int, error) {
 	if gid, ok := groups[name]; ok {
 		return gid, nil
 	}
-	if n, perr := strconv.Atoi(name); perr == nil && n >= 0 {
+	if n, perr := mb.ParseID(name); perr == nil {
 		return n, nil
 	}
 	return 0, fmt.Errorf("invalid group: %q", name)
@@ -285,9 +285,9 @@ type passwdEntry struct {
 	gid int
 }
 
-// parsePasswd reads /etc/passwd-formatted data into a name->entry map. Numeric
-// uid/gid fields that do not parse cause the line to be skipped. A nil reader
-// yields an empty map.
+// parsePasswd reads /etc/passwd-formatted data into a name->entry map. A line
+// whose uid or gid is not a valid ID is skipped. A nil reader yields an empty
+// map.
 func parsePasswd(r io.Reader) map[string]passwdEntry {
 	out := map[string]passwdEntry{}
 	if r == nil {
@@ -303,8 +303,8 @@ func parsePasswd(r io.Reader) map[string]passwdEntry {
 		if len(f) < 4 {
 			continue
 		}
-		uid, uerr := strconv.Atoi(f[2])
-		gid, gerr := strconv.Atoi(f[3])
+		uid, uerr := mb.ParseID(f[2])
+		gid, gerr := mb.ParseID(f[3])
 		if uerr != nil || gerr != nil {
 			continue
 		}
@@ -313,8 +313,8 @@ func parsePasswd(r io.Reader) map[string]passwdEntry {
 	return out
 }
 
-// parseGroup reads /etc/group-formatted data into a name->gid map. A nil reader
-// yields an empty map.
+// parseGroup reads /etc/group-formatted data into a name->gid map. A line
+// whose gid is not a valid ID is skipped. A nil reader yields an empty map.
 func parseGroup(r io.Reader) map[string]int {
 	out := map[string]int{}
 	if r == nil {
@@ -330,7 +330,7 @@ func parseGroup(r io.Reader) map[string]int {
 		if len(f) < 3 {
 			continue
 		}
-		gid, err := strconv.Atoi(f[2])
+		gid, err := mb.ParseID(f[2])
 		if err != nil {
 			continue
 		}

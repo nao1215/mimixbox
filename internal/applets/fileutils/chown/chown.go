@@ -9,10 +9,10 @@ import (
 	"os"
 	"os/user"
 	"path/filepath"
-	"strconv"
 	"strings"
 
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 )
 
 // Command is the chown applet.
@@ -149,9 +149,9 @@ func parseOwner(spec string) (uid, gid int, err error) {
 // lookupUID resolves a user name to a uid, accepting a numeric id directly.
 func lookupUID(name string) (int, error) {
 	if u, err := user.Lookup(name); err == nil {
-		return strconv.Atoi(u.Uid)
+		return mb.ParseID(u.Uid)
 	}
-	if id, err := strconv.Atoi(name); err == nil {
+	if id, err := mb.ParseID(name); err == nil {
 		return id, nil
 	}
 	return -1, fmt.Errorf("unknown user: %s", name)
@@ -160,9 +160,9 @@ func lookupUID(name string) (int, error) {
 // lookupGID resolves a group name to a gid, accepting a numeric id directly.
 func lookupGID(name string) (int, error) {
 	if g, err := user.LookupGroup(name); err == nil {
-		return strconv.Atoi(g.Gid)
+		return mb.ParseID(g.Gid)
 	}
-	if id, err := strconv.Atoi(name); err == nil {
+	if id, err := mb.ParseID(name); err == nil {
 		return id, nil
 	}
 	return -1, fmt.Errorf("unknown group: %s", name)
