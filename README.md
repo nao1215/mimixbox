@@ -40,8 +40,8 @@ The full list with descriptions is in [doc/commands.md](https://github.com/nao12
 MimixBox runs on Linux only. The [Release Page](https://github.com/nao1215/mimixbox/releases) has a `tar.gz` archive and `.deb`, `.rpm`, and `.apk` packages for `linux/amd64` and `linux/arm64`. The archive `mimixbox_<version>_linux_<arch>.tar.gz` contains the `mimixbox` binary, `LICENSE`, `README.md`, dependency licenses under `THIRD_PARTY_LICENSES/`, and `installer.sh` with its `libshell.sh` helper.
 
 ```shell
-$ tar xf mimixbox_0.42.7_linux_amd64.tar.gz
-$ cd mimixbox_0.42.7_linux_amd64
+$ tar xf mimixbox_0.42.8_linux_amd64.tar.gz
+$ cd mimixbox_0.42.8_linux_amd64
 $ sudo ./installer.sh
 ```
 
