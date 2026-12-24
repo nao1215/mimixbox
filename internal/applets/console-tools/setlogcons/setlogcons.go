@@ -33,6 +33,9 @@ const (
 
 // setFn is indirected so the ioctl can be tested without a console.
 var setFn = func(n int) error {
+	if n < 0 || n > math.MaxUint8 {
+		return unix.EINVAL
+	}
 	f, err := os.Open("/dev/console") //nolint:gosec // the system console
 	if err != nil {
 		return err
