@@ -89,3 +89,21 @@ func TestNoName(t *testing.T) {
 		t.Errorf("missing group name should fail")
 	}
 }
+
+// A GID the kernel's 32-bit gid_t cannot hold would name another group once
+// cut down: 4294967296 would be root's.
+func TestRejectsGIDOutOfRange(t *testing.T) {
+	const groups = "root:x:0:\n"
+	p := fixture(t, groups)
+	for _, gid := range []string{"-1", "4294967295", "4294967296"} {
+		if err := run(t, "--gid", gid, "staff"); err == nil {
+			t.Errorf("--gid %s should fail", gid)
+		}
+	}
+	if got, err := os.ReadFile(p); err != nil || string(got) != groups {
+		t.Errorf("group file = %q, %v, want it unchanged", got, err)
+	}
+	if err := run(t, "--gid", "4294967294", "staff"); err != nil {
+		t.Errorf("the largest GID should work: %v", err)
+	}
+}

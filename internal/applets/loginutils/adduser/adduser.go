@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/nao1215/mimixbox/internal/command"
+	mb "github.com/nao1215/mimixbox/internal/lib"
 )
 
 // Command is the adduser applet.
@@ -78,6 +79,9 @@ func (c *Command) Run(_ context.Context, stdio command.IO, args []string) error 
 
 	newUID := *uid
 	if fs.Changed("uid") {
+		if _, err := mb.ParseID(strconv.Itoa(newUID)); err != nil {
+			return command.Failuref("invalid UID: %v", err)
+		}
 		if usedUIDs[newUID] {
 			return command.Failuref("UID %d is already in use", newUID)
 		}
@@ -124,7 +128,7 @@ func resolveGroup(name string, uid int, ingroup string) (int, error) {
 		for _, line := range groups {
 			f := strings.Split(line, ":")
 			if len(f) >= 3 && f[0] == ingroup {
-				gid, err := strconv.Atoi(f[2])
+				gid, err := mb.ParseID(f[2])
 				if err != nil {
 					return 0, fmt.Errorf("group %q has an invalid GID", ingroup)
 				}
