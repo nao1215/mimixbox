@@ -82,6 +82,23 @@ func TestCreateListExtractRoundTrip(t *testing.T) {
 	}
 }
 
+// Without -C the destination is the working directory, the usual way to call tar -x.
+func TestExtractIntoTheWorkingDirectory(t *testing.T) { //nolint:paralleltest // t.Chdir
+	dir := sample(t)
+	archive := filepath.Join(dir, "out.tar")
+	if _, errOut, err := run(t, nil, "-c", "-f", archive, "-C", dir, "src"); err != nil {
+		t.Fatalf("create err = %v (stderr=%q)", err, errOut)
+	}
+	t.Chdir(t.TempDir())
+	if _, errOut, err := run(t, nil, "-x", "-f", archive); err != nil {
+		t.Fatalf("extract err = %v (stderr=%q)", err, errOut)
+	}
+	got, err := os.ReadFile(filepath.Join("src", "sub", "b.txt"))
+	if err != nil || string(got) != "beta" {
+		t.Errorf("extracted b.txt = %q (%v), want beta", got, err)
+	}
+}
+
 func TestGzipRoundTrip(t *testing.T) {
 	t.Parallel()
 	dir := sample(t)

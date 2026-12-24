@@ -47,6 +47,29 @@ func TestSafeJoin(t *testing.T) {
 	}
 }
 
+func TestSafeJoinRelativeAndRootDestinations(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		dest, entry, want string
+		wantErr           bool
+	}{
+		{".", "file.txt", "file.txt", false},
+		{".", "sub/file.txt", "sub/file.txt", false},
+		{".", "../evil", "", true},
+		{".", "a/../../evil", "", true},
+		{"out", "file.txt", "out/file.txt", false},
+		{"out", "../outside", "", true},
+		{"out", "../out2/file", "", true},
+		{"/", "etc/file", "/etc/file", false},
+	}
+	for _, tt := range tests {
+		got, err := safeJoin(tt.dest, tt.entry)
+		if (err != nil) != tt.wantErr || got != filepath.FromSlash(tt.want) {
+			t.Errorf("safeJoin(%q, %q) = %q, %v; want %q, error %v", tt.dest, tt.entry, got, err, tt.want, tt.wantErr)
+		}
+	}
+}
+
 func TestHasPrefix(t *testing.T) {
 	t.Parallel()
 	if !hasPrefix("abcdef", "abc") {
