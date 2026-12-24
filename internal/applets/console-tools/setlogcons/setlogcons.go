@@ -4,6 +4,7 @@ package setlogcons
 
 import (
 	"context"
+	"math"
 	"os"
 	"strconv"
 	"unsafe"
@@ -62,7 +63,7 @@ func (c *Command) Run(_ context.Context, stdio command.IO, args []string) error 
 
 	n := 0
 	if rest := fs.Args(); len(rest) > 0 {
-		if n, err = strconv.Atoi(rest[0]); err != nil || n < 0 {
+		if n, err = strconv.Atoi(rest[0]); err != nil || n < 0 || n > math.MaxUint8 { // the ioctl takes N in one byte
 			return command.Failuref("invalid virtual terminal number: %q", rest[0])
 		}
 	}

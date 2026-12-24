@@ -56,3 +56,14 @@ func TestErrors(t *testing.T) {
 		t.Errorf("an ioctl failure should fail")
 	}
 }
+
+// The ioctl takes a 32-bit keycode: 4294967418 must not become 122.
+func TestRejectsKeycodeOutOfRange(t *testing.T) {
+	calls := stub(t, nil)
+	if err := run(t, "e060", "4294967418"); err == nil {
+		t.Error("a keycode over 32 bits should fail")
+	}
+	if len(*calls) != 0 {
+		t.Errorf("calls = %v, want none", *calls)
+	}
+}

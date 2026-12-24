@@ -59,3 +59,20 @@ func TestErrors(t *testing.T) {
 		t.Errorf("an ioctl failure should fail")
 	}
 }
+
+// The ioctl takes the terminal in one byte: 256 must not become 0, the current
+// terminal.
+func TestRejectsTerminalOutOfRange(t *testing.T) {
+	got := stub(t, nil)
+	for _, n := range []string{"256", "268"} {
+		if err := run(t, n); err == nil {
+			t.Errorf("terminal %s should fail", n)
+		}
+	}
+	if *got != -99 {
+		t.Errorf("the console was set to %d", *got)
+	}
+	if err := run(t, "255"); err != nil {
+		t.Errorf("terminal 255 should reach the kernel: %v", err)
+	}
+}

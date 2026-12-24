@@ -114,7 +114,7 @@ func (c *Command) Run(ctx context.Context, stdio command.IO, args []string) erro
 			_, _ = fmt.Fprintln(stdio.Err, "chrt: -p without a policy needs exactly one PID")
 			return command.SilentFailure()
 		}
-		pid, perr := strconv.Atoi(operands[0])
+		pid, perr := parseInt32(operands[0])
 		if perr != nil {
 			return command.Failuref("invalid PID: %q", operands[0])
 		}
@@ -126,13 +126,13 @@ func (c *Command) Run(ctx context.Context, stdio command.IO, args []string) erro
 		_, _ = fmt.Fprintln(stdio.Err, "chrt: a priority and a target are required")
 		return command.SilentFailure()
 	}
-	priority, perr := strconv.Atoi(operands[0])
+	priority, perr := parseInt32(operands[0])
 	if perr != nil {
 		return command.Failuref("invalid priority: %q", operands[0])
 	}
 
 	if *pidFlag {
-		pid, perr := strconv.Atoi(operands[1])
+		pid, perr := parseInt32(operands[1])
 		if perr != nil {
 			return command.Failuref("invalid PID: %q", operands[1])
 		}
@@ -163,6 +163,13 @@ func (c *Command) Run(ctx context.Context, stdio command.IO, args []string) erro
 		return command.Failuref("%s: %v", rest[0], err)
 	}
 	return nil
+}
+
+// parseInt32 reads a PID or a priority. The kernel takes both as 32-bit
+// integers and would cut a larger number to a different one.
+func parseInt32(s string) (int, error) {
+	n, err := strconv.ParseInt(s, 10, 32)
+	return int(n), err
 }
 
 func (c *Command) printPolicy(stdio command.IO, pid int) error {

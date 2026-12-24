@@ -18,6 +18,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -305,6 +306,14 @@ func safeJoin(base, name string) (string, error) {
 	return joined, nil
 }
 
+// climbs reports whether a symlink target has a ".." in it. safeJoin has read
+// "link/.." as the directory link is in, but the system goes to the parent of
+// what link points at, which can be outside. Debian policy wants the ".." after
+// a name simplified away, so packages have no need of one.
+func climbs(linkname string) bool {
+	return slices.Contains(strings.Split(linkname, "/"), "..")
+}
+
 // extractEntry materializes one tar entry at target.
 func extractEntry(tr *tar.Reader, hdr *tar.Header, target, absDest string) error {
 	switch hdr.Typeflag {
@@ -327,6 +336,9 @@ func extractEntry(tr *tar.Reader, hdr *tar.Header, target, absDest string) error
 		// Reject symlinks whose target would escape dest when resolved.
 		if _, err := safeJoin(filepath.Dir(target), hdr.Linkname); err != nil {
 			return err
+		}
+		if climbs(hdr.Linkname) {
+			return fmt.Errorf("unsafe symlink target in archive: %q", hdr.Linkname)
 		}
 		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil { // #nosec G301 -- parent directories of extracted entries are created 0755 before umask, no wider than the 0777-minus-umask tar uses for dpkg-deb -x
 			return err

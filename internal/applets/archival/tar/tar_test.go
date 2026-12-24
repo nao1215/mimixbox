@@ -1,6 +1,7 @@
 package tar_test
 
 import (
+	"archive/tar"
 	"bytes"
 	"context"
 	"os"
@@ -164,5 +165,135 @@ func TestHelp(t *testing.T) {
 		if !strings.Contains(out, want) {
 			t.Errorf("--help missing %q section:\n%s", want, out)
 		}
+	}
+}
+
+// link and file are entries of an archive built by craft.
+func link(name, target string) *tar.Header {
+	return &tar.Header{Name: name, Typeflag: tar.TypeSymlink, Linkname: target, Mode: 0o777}
+}
+
+func file(name string) *tar.Header {
+	return &tar.Header{Name: name, Typeflag: tar.TypeReg, Mode: 0o644, Size: int64(len("payload"))}
+}
+
+// craft builds an archive with the given entries, which the applet's own
+// create mode would never write.
+func craft(t *testing.T, entries ...*tar.Header) []byte {
+	t.Helper()
+	var buf bytes.Buffer
+	tw := tar.NewWriter(&buf)
+	for _, hdr := range entries {
+		if err := tw.WriteHeader(hdr); err != nil {
+			t.Fatal(err)
+		}
+		if hdr.Typeflag == tar.TypeReg {
+			if _, err := tw.Write([]byte("payload")); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	if err := tw.Close(); err != nil {
+		t.Fatal(err)
+	}
+	return buf.Bytes()
+}
+
+// TestExtractDoesNotWriteThroughSymlinks extracts archives that plant a link
+// out of the destination and then an entry behind it.
+func TestExtractDoesNotWriteThroughSymlinks(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name    string
+		entries func(outside string) []*tar.Header
+	}{
+		{"absolute link to a directory", func(outside string) []*tar.Header {
+			return []*tar.Header{link("evil", outside), file("evil/planted")}
+		}},
+		{"relative link to a directory", func(string) []*tar.Header {
+			return []*tar.Header{link("evil", "../outside"), file("evil/planted")}
+		}},
+		{"link to a file", func(outside string) []*tar.Header {
+			return []*tar.Header{link("evil", filepath.Join(outside, "planted")), file("evil")}
+		}},
+		{"new directory", func(outside string) []*tar.Header {
+			return []*tar.Header{link("evil", outside), {Name: "evil/planted/", Typeflag: tar.TypeDir, Mode: 0o755}}
+		}},
+		{"link out through a link inside", func(string) []*tar.Header {
+			return []*tar.Header{link("up", "."), link("evil", "up/../outside"), file("evil/planted")}
+		}},
+		{"another name for the directory of the link", func(outside string) []*tar.Header {
+			return []*tar.Header{
+				{Name: "sub/", Typeflag: tar.TypeDir, Mode: 0o755},
+				link("alias", "sub"), link("sub/evil", outside), file("alias/evil/planted"),
+			}
+		}},
+		{"link behind another name for the link", func(outside string) []*tar.Header {
+			return []*tar.Header{
+				{Name: "sub/", Typeflag: tar.TypeDir, Mode: 0o755},
+				link("alias", "sub"), link("sub/evil", outside), link("alias/evil/planted", "/nonexistent"),
+			}
+		}},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			root := t.TempDir()
+			dest, outside := filepath.Join(root, "dest"), filepath.Join(root, "outside")
+			for _, dir := range []string{dest, outside} {
+				if err := os.Mkdir(dir, 0o755); err != nil {
+					t.Fatal(err)
+				}
+			}
+			_, errOut, err := run(t, craft(t, tt.entries(outside)...), "-x", "-C", dest)
+			if err == nil {
+				t.Error("extract succeeded, want the entry behind the link refused")
+			}
+			if !strings.HasPrefix(errOut, "tar: ") {
+				t.Errorf("stderr = %q", errOut)
+			}
+			if left, _ := os.ReadDir(outside); len(left) != 0 {
+				t.Errorf("%s was written outside the destination", left[0].Name())
+			}
+		})
+	}
+}
+
+// TestExtractKeepsSymlinks checks that a link is restored as it was archived,
+// wherever it points, as long as nothing is written through it.
+func TestExtractKeepsSymlinks(t *testing.T) {
+	t.Parallel()
+	dest := t.TempDir()
+	links := map[string]string{
+		"abs": "/usr/bin/env", "lib/up": "../a.txt", "out": "../elsewhere", "same": "a.txt",
+	}
+	entries := []*tar.Header{{Name: "lib/", Typeflag: tar.TypeDir, Mode: 0o755}}
+	for name, target := range links {
+		entries = append(entries, link(name, target))
+	}
+	entries = append(entries, file("a.txt"))
+	if _, errOut, err := run(t, craft(t, entries...), "-x", "-C", dest); err != nil {
+		t.Fatalf("extract err = %v (stderr=%q)", err, errOut)
+	}
+	for name, target := range links {
+		if got, err := os.Readlink(filepath.Join(dest, name)); err != nil || got != target {
+			t.Errorf("%s -> %q (%v), want %q", name, got, err, target)
+		}
+	}
+}
+
+// TestExtractFollowsExistingSymlink checks that a link the user placed in the
+// destination beforehand is still followed.
+func TestExtractFollowsExistingSymlink(t *testing.T) {
+	t.Parallel()
+	dest, elsewhere := t.TempDir(), t.TempDir()
+	if err := os.Symlink(elsewhere, filepath.Join(dest, "data")); err != nil {
+		t.Fatal(err)
+	}
+	if _, errOut, err := run(t, craft(t, file("data/a.txt")), "-x", "-C", dest); err != nil {
+		t.Fatalf("extract err = %v (stderr=%q)", err, errOut)
+	}
+	if _, err := os.Stat(filepath.Join(elsewhere, "a.txt")); err != nil {
+		t.Error(err)
 	}
 }

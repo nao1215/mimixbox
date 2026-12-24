@@ -327,3 +327,17 @@ func TestGroups(t *testing.T) {
 	// assert the lookup itself succeeds for a real user.
 	_ = groups
 }
+
+func TestParseID(t *testing.T) {
+	t.Parallel()
+	for s, want := range map[string]int{"0": 0, "1000": 1000, "4294967294": 4294967294} {
+		if got, err := ParseID(s); err != nil || got != want {
+			t.Errorf("ParseID(%q) = %d, %v, want %d", s, got, err, want)
+		}
+	}
+	for _, s := range []string{"", "x", "-1", "4294967295", "4294967296", "99999999999999999999"} {
+		if got, err := ParseID(s); err == nil {
+			t.Errorf("ParseID(%q) = %d, want an error", s, got)
+		}
+	}
+}

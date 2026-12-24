@@ -16,6 +16,8 @@
 package mb
 
 import (
+	"fmt"
+	"math"
 	"os/user"
 	"strconv"
 )
@@ -49,4 +51,19 @@ func LookupUid(userId string) (int, error) {
 		return 0, err
 	}
 	return uid, nil
+}
+
+// ParseID reads the decimal uid or gid of a passwd or group entry. An ID the
+// kernel's 32-bit uid_t cannot hold is an error, since cutting it to 32 bits
+// would name another account: 4294967296 would be root. So is 4294967295,
+// which is (uid_t)-1 and stands for no ID.
+func ParseID(s string) (int, error) {
+	id, err := strconv.Atoi(s)
+	if err != nil {
+		return 0, err
+	}
+	if id < 0 || id >= math.MaxUint32 {
+		return 0, fmt.Errorf("ID out of range: %q", s)
+	}
+	return id, nil
 }
