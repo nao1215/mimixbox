@@ -104,6 +104,32 @@ func TestChgrpNumericGidWithoutEntry(t *testing.T) {
 	}
 }
 
+// TestChgrpRejectsGidOutOfRange verifies that a gid the kernel cannot hold is
+// refused. Cut to 32 bits, 4294967296 is root's group, and 4294967295 (also
+// spelled -1) is the kernel's "leave unchanged". The gid that wraps to the
+// caller's own makes the chgrp succeed without root when it is not refused.
+func TestChgrpRejectsGidOutOfRange(t *testing.T) {
+	wrapped := strconv.FormatInt(int64(os.Getgid())+1<<32, 10)
+	for _, group := range []string{"4294967296", "4294967295", "-1", wrapped} {
+		t.Run(group, func(t *testing.T) {
+			file := filepath.Join(t.TempDir(), "f.txt")
+			if err := os.WriteFile(file, []byte("x\n"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			_, errOut, err := run(t, "--", group, file)
+			if err == nil {
+				t.Errorf("chgrp %s succeeded, want an error", group)
+			}
+			if want := "chgrp: invalid group: '" + group + "'\n"; errOut != want {
+				t.Errorf("stderr = %q, want %q", errOut, want)
+			}
+		})
+	}
+	if gid, ok := chgrp.LookupGidForTest("4294967294"); !ok || gid != 4294967294 {
+		t.Errorf("the largest usable gid = (%d, %v), want it to resolve", gid, ok)
+	}
+}
+
 func gidOf(t *testing.T, group string) int {
 	t.Helper()
 	gid, ok := chgrp.LookupGidForTest(group)

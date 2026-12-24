@@ -6,6 +6,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -575,6 +576,36 @@ func TestRunGroupInvalid(t *testing.T) {
 	}
 	if !strings.Contains(errOut, "invalid group") {
 		t.Errorf("stderr = %q, want invalid group", errOut)
+	}
+}
+
+// TestRunRejectsIDOutOfRange verifies that an ID the kernel cannot hold is
+// refused. Cut to 32 bits, 4294967296 is root, and 4294967295 (also spelled -1)
+// is the kernel's "leave unchanged". The IDs that wrap to the caller's own make
+// the chown succeed without root when they are not refused.
+func TestRunRejectsIDOutOfRange(t *testing.T) {
+	t.Parallel()
+	wrap := func(id int) string { return strconv.FormatInt(int64(id)+1<<32, 10) }
+	for _, tt := range []struct{ flag, kind, own string }{
+		{"-o", "user", wrap(os.Getuid())},
+		{"-g", "group", wrap(os.Getgid())},
+	} {
+		for _, id := range []string{"4294967296", "4294967295", "-1", tt.own} {
+			t.Run(tt.kind+" "+id, func(t *testing.T) {
+				t.Parallel()
+				dir := t.TempDir()
+				src := filepath.Join(dir, "src")
+				writeFile(t, src, "x")
+
+				_, errOut, err := run(t, tt.flag, id, src, filepath.Join(dir, "dst"))
+				if err == nil {
+					t.Errorf("install %s %s succeeded, want an error", tt.flag, id)
+				}
+				if want := "invalid " + tt.kind + " '" + id + "'"; !strings.Contains(errOut, want) {
+					t.Errorf("stderr = %q, want %q", errOut, want)
+				}
+			})
+		}
 	}
 }
 
