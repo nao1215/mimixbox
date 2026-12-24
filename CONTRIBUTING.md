@@ -86,3 +86,7 @@ Contributions must be compatible with the Apache License 2.0. GPLv2-or-later cod
 - run `make test` (and `make e2e` for CLI changes) before opening a PR
 - run `make lint` when changing Go code
 - record user-facing changes in `CHANGELOG.md` under `[Unreleased]`
+
+## AI assistants
+
+You may use an LLM to write a contribution. Do not add a `Co-authored-by:` trailer or a "Generated with" line for an AI tool. A pull request that has one is closed, because it shows this file was not read.
