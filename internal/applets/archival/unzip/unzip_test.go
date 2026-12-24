@@ -85,6 +85,20 @@ func TestExtract(t *testing.T) {
 	}
 }
 
+// Without -d the destination is the working directory, the usual way to call unzip.
+func TestExtractIntoTheWorkingDirectory(t *testing.T) { //nolint:paralleltest // t.Chdir
+	archive := filepath.Join(t.TempDir(), "a.zip")
+	makeZip(t, archive, map[string]string{"sub/b.txt": "beta"})
+	t.Chdir(t.TempDir())
+	if _, errOut, err := run(t, archive); err != nil {
+		t.Fatalf("extract err = %v (stderr=%q)", err, errOut)
+	}
+	got, err := os.ReadFile(filepath.Join("sub", "b.txt"))
+	if err != nil || string(got) != "beta" {
+		t.Errorf("extracted b.txt = %q (%v), want beta", got, err)
+	}
+}
+
 func TestList(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()

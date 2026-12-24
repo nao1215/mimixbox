@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/nao1215/mimixbox/internal/command"
 )
@@ -130,11 +131,8 @@ func extractFile(stdio command.IO, f *zip.File, dest string, verbose bool) error
 // safeJoin joins dest and name, ensuring the result stays within dest.
 func safeJoin(dest, name string) (string, error) {
 	target := filepath.Join(dest, name)
-	cleanDest := filepath.Clean(dest) + string(os.PathSeparator)
-	if target != filepath.Clean(dest) && len(target) < len(cleanDest) {
-		return "", fmt.Errorf("entry %q is outside the destination directory", name)
-	}
-	if target != filepath.Clean(dest) && target[:len(cleanDest)] != cleanDest {
+	rel, err := filepath.Rel(filepath.Clean(dest), target)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(os.PathSeparator)) {
 		return "", fmt.Errorf("entry %q is outside the destination directory", name)
 	}
 	return target, nil
